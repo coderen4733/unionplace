@@ -54,20 +54,44 @@
     });
   }
 
-  /* ---------- 현재 페이지 메뉴 표시 ---------- */
+  /* ---------- 현재 페이지 메뉴 표시 ----------
+     - 메뉴 주소와 현재 주소가 같으면 aria-current="page"
+     - <body data-section="products">처럼 페이지가 속한 메뉴를 적어 두면,
+       같은 data-section 값을 가진 메뉴에 aria-current="true" (예: 제품 상세 페이지 → Products) */
   function markCurrentNav() {
     const current = normalizePath(window.location.pathname);
+    const section = document.body.dataset.section;
 
     document.querySelectorAll(".site-nav__link").forEach(function (link) {
       if (normalizePath(link.pathname) === current) {
+        link.setAttribute("aria-current", "page");
+      } else if (section && link.dataset.section === section) {
+        link.setAttribute("aria-current", "true");
+      }
+    });
+
+    // 하위 메뉴: 페이지 단위 링크만 표시 (#앵커 링크는 같은 페이지의 섹션이라 제외)
+    document.querySelectorAll(".site-nav__sublink").forEach(function (link) {
+      if (!link.hash && normalizePath(link.pathname) === current) {
         link.setAttribute("aria-current", "page");
       }
     });
   }
 
+  /* ---------- 제품 탭: 현재 제품 탭이 보이도록 가로 스크롤 (모바일) ---------- */
+  function revealCurrentTab() {
+    const current = document.querySelector('.product-tabs__link[aria-current="page"]');
+    if (!current) return;
+
+    const list = current.closest(".product-tabs__list");
+    const item = current.parentElement;
+    list.scrollLeft = item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2;
+  }
+
   function init() {
     initMobileNav();
     markCurrentNav();
+    revealCurrentTab();
   }
 
   if (document.readyState === "loading") {

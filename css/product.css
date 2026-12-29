@@ -1,0 +1,1549 @@
+/* =========================================================
+   product.css: 제품 상세 페이지 공통 스타일 (product-*.html, 국문/영문 공용)
+
+   1. 페이지 상단 배너 (page-hero)
+   2. 제품 탭 (product-tabs)
+   3. 제품 소개 (product-intro)
+   4. 주요 특징 카드 (feature-grid)
+   5. 서비스 아키텍처 도식 공통 (diagram-*)
+   6. 제품별 도식: DocPro / MultiSense / WhiteSense / DataPro
+   7. 하단 도입 문의 (product-cta)
+
+   ※ 도식은 화면이 넓어야 가로로 펼칠 수 있어, 도식에 한해
+     1200px breakpoint를 추가로 사용합니다.
+   ========================================================= */
+
+/* =========================================================
+   1. 페이지 상단 배너
+   ========================================================= */
+.page-hero {
+  padding: 64px 0 56px;
+  color: var(--color-on-dark);
+  background:
+    radial-gradient(circle at 88% 18%, rgba(230, 58, 37, 0.32), transparent 42%),
+    radial-gradient(circle at 10% 110%, rgba(128, 130, 132, 0.28), transparent 45%),
+    var(--color-dark);
+}
+
+.page-hero__eyebrow {
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.page-hero__title {
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.page-hero__desc {
+  margin-top: 14px;
+  font-size: clamp(16px, 1.8vw, 22px);
+  color: var(--color-on-dark-sub);
+}
+
+@media (min-width: 1024px) {
+  .page-hero {
+    padding: 112px 0 100px;
+  }
+}
+
+/* =========================================================
+   2. 제품 탭 (모바일에서는 가로 스크롤)
+   ========================================================= */
+.product-tabs {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.product-tabs__list {
+  position: relative; /* common.js가 탭 위치(offsetLeft)를 계산하는 기준 */
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.product-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+.product-tabs__link {
+  display: block;
+  padding: 18px 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.product-tabs__link:hover {
+  color: var(--color-text);
+}
+
+.product-tabs__link[aria-current="page"] {
+  color: var(--color-text);
+  border-bottom-color: var(--color-primary);
+}
+
+@media (min-width: 1024px) {
+  .product-tabs__list {
+    gap: 44px;
+  }
+
+  .product-tabs__link {
+    padding: 22px 0 20px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================================
+   공통: 섹션 간격
+   ========================================================= */
+.product-section {
+  padding: 64px 0;
+}
+
+.product-section + .product-section {
+  padding-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .product-section {
+    padding: 104px 0;
+  }
+}
+
+/* =========================================================
+   3. 제품 소개 (왼쪽 한 줄 소개 / 오른쪽 설명)
+   ========================================================= */
+.product-intro {
+  display: grid;
+  gap: 20px;
+}
+
+.product-intro__brand {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.product-intro__title {
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.product-intro__desc {
+  padding-top: 20px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-text-sub);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 1024px) {
+  .product-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 64px;
+    align-items: center;
+  }
+
+  .product-intro__desc {
+    padding: 4px 0 4px 40px;
+    font-size: 17px;
+    border-top: 0;
+    border-left: 3px solid var(--color-primary);
+  }
+}
+
+/* =========================================================
+   4. 주요 특징 카드
+   ========================================================= */
+.feature-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  height: 100%;
+  padding: 24px 20px;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-md);
+}
+
+.feature-card__icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.feature-card__title {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.feature-card__desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-sub);
+}
+
+@media (min-width: 768px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .feature-card {
+    padding: 28px 26px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .feature-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .feature-card__title {
+    font-size: 19px;
+  }
+}
+
+/* =========================================================
+   5. 서비스 아키텍처 도식 공통
+   ========================================================= */
+.arch-figure {
+  margin: 0;
+}
+
+/* SVG 그라데이션 정의만 담는 보이지 않는 SVG */
+.diagram-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.diagram-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+/* 일러스트 */
+.diagram-art {
+  display: block;
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+  filter: var(--diagram-shadow);
+}
+
+/* 일러스트 아래 이름표 */
+.diagram-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-height: 74px;
+  margin-top: 18px;
+  padding: 10px 8px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-diagram-navy);
+  background: var(--color-diagram-tint);
+  border-radius: 10px;
+}
+
+.diagram-label strong {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.diagram-label span {
+  font-size: 14px;
+  color: var(--color-diagram-text-sub);
+}
+
+/* 점선 박스 위에 걸치는 제목 배지 */
+.diagram-badge {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 220px;
+  padding: 9px 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+  color: #fff;
+  background: var(--color-diagram-navy);
+  border-radius: 6px;
+  transform: translateX(-50%);
+}
+
+/* 점선 박스 하단의 진한 띠 (GPU SERVER INFRA 등) */
+.diagram-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 26px;
+  padding: 12px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(100deg, var(--color-diagram-navy-light), var(--color-diagram-navy));
+  border-radius: 10px;
+}
+
+.diagram-bar svg {
+  width: 62px;
+  height: 28px;
+}
+
+.diagram-bar strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 양방향 화살표: 모바일에서는 세로(90도 회전) */
+.diagram-swap {
+  flex: none;
+  width: 48px;
+  height: 28px;
+  margin: 8px 0;
+  transform: rotate(90deg);
+}
+
+/* =========================================================
+   6-1. DocPro 도식
+   ========================================================= */
+.docpro-arch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  margin-top: 40px;
+}
+
+.docpro-arch > .diagram-node {
+  width: 220px;
+}
+
+.docpro-engine {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin-top: 16px;
+  padding: 50px 20px 22px;
+  background: var(--color-diagram-bg);
+  border: 2px dashed var(--color-diagram-navy);
+  border-radius: 26px;
+}
+
+.docpro-engine__row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.docpro-engine__row > .diagram-node {
+  width: 220px;
+}
+
+@media (min-width: 768px) {
+  .docpro-engine {
+    padding: 56px 26px 28px;
+    border-radius: 36px;
+  }
+
+  .docpro-engine__row {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .docpro-engine__row > .diagram-node {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .docpro-engine__row > .diagram-swap {
+    margin: 0;
+    transform: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .docpro-arch {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 56px;
+  }
+
+  .docpro-arch > .diagram-node {
+    flex: 0 0 190px;
+    width: auto;
+  }
+
+  .docpro-arch > .diagram-swap {
+    margin: 0;
+    transform: none;
+  }
+
+  .docpro-engine {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    margin-top: 0;
+  }
+}
+
+/* =========================================================
+   6-2. MultiSense 도식
+   모바일: 1열 / 태블릿: 2열 / 1200px~: 연결선이 있는 가로 도식
+   ========================================================= */
+.multisense-arch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px 20px;
+  max-width: 640px;
+  margin: 40px auto 0;
+}
+
+.multisense-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+  width: 260px;
+  min-width: 0;
+  padding: 18px 12px 12px;
+  background: #fff;
+  border: 2px solid var(--color-diagram-border);
+  border-radius: 16px;
+}
+
+.multisense-node .diagram-art {
+  max-width: 150px;
+}
+
+.multisense-node .diagram-label {
+  flex: 1 0 auto;
+  margin-top: 14px;
+}
+
+.multisense-node .diagram-label strong {
+  font-size: 16px;
+}
+
+.multisense-node .diagram-label span {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+/* AI Agent 서버 (점선 박스) */
+.multisense-core {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 16px 16px;
+  background: var(--color-diagram-bg);
+  border: 2px dashed var(--color-diagram-navy);
+  border-radius: 26px;
+}
+
+.multisense-core .diagram-art {
+  max-width: 210px;
+}
+
+.multisense-core__title {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-diagram-navy);
+}
+
+.multisense-core__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.multisense-core__list li {
+  padding: 6px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-diagram-navy);
+  background: var(--color-diagram-tint);
+  border-radius: var(--radius-pill);
+}
+
+.multisense-core .diagram-bar {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.multisense-targets {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px 16px;
+}
+
+.multisense-targets .multisense-node {
+  padding-top: 28px;
+}
+
+/* 작은 화면에서는 Vector DB, 관리자 카드가 바깥 그리드에 바로 배치됨 */
+.multisense-sub {
+  display: contents;
+}
+
+/* 연결선 이름표 */
+.multisense-tag {
+  position: absolute;
+  z-index: 1;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--color-diagram-navy-light);
+  background: #fff;
+  border: 1px solid var(--color-diagram-navy-light);
+  border-radius: 6px;
+}
+
+.multisense-node > .multisense-tag {
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.multisense-link {
+  position: relative;
+}
+
+.multisense-link--user {
+  padding-bottom: 12px;
+}
+
+.multisense-link--user .multisense-tag {
+  top: 0;
+  left: calc(50% + 28px);
+}
+
+.multisense-swap {
+  display: block;
+  width: 48px;
+  height: 28px;
+  margin: 0 auto;
+  transform: rotate(90deg);
+}
+
+/* 연결선 (1200px 이상에서만 표시) */
+.multisense-line,
+.multisense-trunk,
+.multisense-drop {
+  display: none;
+  position: absolute;
+  background: var(--color-diagram-navy);
+}
+
+@media (min-width: 768px) {
+  .multisense-arch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .multisense-user,
+  .multisense-link,
+  .multisense-core,
+  .multisense-targets {
+    grid-column: 1 / -1;
+  }
+
+  .multisense-node {
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .multisense-user {
+    justify-self: center;
+    width: 260px;
+  }
+
+  .multisense-core {
+    padding: 44px 22px 22px;
+    border-radius: 32px;
+  }
+
+  .multisense-targets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .multisense-arch {
+    grid-template-columns: 215px 126px minmax(0, 1fr) 170px 215px;
+    grid-template-rows: auto auto;
+    gap: 76px 0;
+    max-width: none;
+    margin-top: 56px;
+  }
+
+  .multisense-user {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .multisense-link--user {
+    grid-column: 2;
+    grid-row: 1;
+    padding-bottom: 0;
+  }
+
+  .multisense-link--user .multisense-tag {
+    top: auto;
+    bottom: calc(50% + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .multisense-core {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .multisense-link--llm {
+    display: none;
+  }
+
+  /* 오른쪽 LLM 연동 카드 3개: 높이 동일 */
+  .multisense-targets {
+    grid-column: 5;
+    grid-row: 1 / 3;
+    grid-template-columns: none;
+    grid-auto-rows: 1fr;
+    gap: 24px; /* 바꾸면 .multisense-trunk의 48px(= 24px x 2)도 함께 변경 */
+  }
+
+  .multisense-targets .multisense-node {
+    justify-content: center;
+    padding-top: 18px;
+  }
+
+  .multisense-targets .multisense-tag {
+    top: auto;
+    right: calc(100% + 9px);
+    bottom: calc(50% + 12px);
+    left: auto;
+    transform: none;
+  }
+
+  .multisense-sub {
+    display: grid;
+    grid-column: 3;
+    grid-row: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-self: start;
+  }
+
+  .multisense-admin .multisense-tag {
+    top: auto;
+    bottom: calc(100% + 26px);
+    left: calc(50% + 16px);
+    transform: none;
+  }
+
+  .multisense-swap {
+    display: none;
+  }
+
+  .multisense-line,
+  .multisense-trunk,
+  .multisense-drop {
+    display: block;
+  }
+
+  /* 가로 연결선 */
+  .multisense-line {
+    top: 50%;
+    right: 14px;
+    left: 14px;
+    height: 3px;
+    transform: translateY(-50%);
+  }
+
+  .multisense-line::after,
+  .multisense-line--both::before,
+  .multisense-line--out::before,
+  .multisense-drop::before,
+  .multisense-drop::after {
+    content: "";
+    position: absolute;
+    border: 7px solid transparent;
+  }
+
+  /* 오른쪽 화살촉 */
+  .multisense-line::after {
+    top: -5.5px;
+    right: -9px;
+    border-right-width: 0;
+    border-left: 11px solid var(--color-diagram-navy);
+  }
+
+  /* 왼쪽 화살촉 */
+  .multisense-line--both::before,
+  .multisense-line--out::before {
+    top: -5.5px;
+    left: -9px;
+    border-right: 11px solid var(--color-diagram-navy);
+    border-left-width: 0;
+  }
+
+  /* 서버 → 세로선 */
+  .multisense-line--out {
+    right: auto;
+    left: calc(100% + 16px);
+    width: 14px;
+  }
+
+  .multisense-line--out::after {
+    display: none;
+  }
+
+  /* 세로선 → 각 카드 */
+  .multisense-line--in {
+    right: calc(100% + 16px);
+    left: auto;
+    width: 126px;
+  }
+
+  /* 첫 번째 카드 가운데부터 마지막 카드 가운데까지 이어지는 세로선 */
+  .multisense-trunk {
+    top: calc((100% - 48px) / 6 - 1.5px);
+    bottom: calc((100% - 48px) / 6 - 1.5px);
+    left: -142px;
+    width: 3px;
+  }
+
+  /* 서버 ↕ 아래 카드 */
+  .multisense-drop {
+    bottom: calc(100% + 15px);
+    left: 50%;
+    width: 3px;
+    height: 50px;
+    transform: translateX(-50%);
+  }
+
+  .multisense-drop::before {
+    top: -9px;
+    left: -5.5px;
+    border-top-width: 0;
+    border-bottom: 11px solid var(--color-diagram-navy);
+  }
+
+  .multisense-drop::after {
+    bottom: -9px;
+    left: -5.5px;
+    border-top: 11px solid var(--color-diagram-navy);
+    border-bottom-width: 0;
+  }
+}
+
+/* =========================================================
+   6-3. WhiteSense 도식
+   모바일·태블릿: 위 → 아래 / 1200px~: 왼쪽 → 오른쪽
+   ========================================================= */
+.whitesense-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 640px;
+  margin: 40px auto 0;
+}
+
+.whitesense-card {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid var(--color-diagram-navy);
+  border-radius: 16px;
+}
+
+.whitesense-card__title {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: #fff;
+  background: var(--color-diagram-navy);
+}
+
+.whitesense-card__title br {
+  display: none;
+}
+
+.whitesense-card .diagram-art {
+  align-self: center;
+  justify-self: center;
+  width: 106px;
+  margin: 20px 0;
+}
+
+.whitesense-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 18px 12px 18px 0;
+}
+
+.whitesense-list li {
+  padding: 7px 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-diagram-navy);
+  background: var(--color-diagram-tint);
+  border-radius: 8px;
+}
+
+.whitesense-arrow {
+  flex: none;
+  width: 32px;
+  height: 26px;
+  transform: rotate(90deg);
+}
+
+/* 역할별 AI Agent 묶음 (점선 박스) */
+.whitesense-agents {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 42px 14px 16px;
+  background: var(--color-diagram-bg);
+  border: 2px dashed var(--color-diagram-navy);
+  border-radius: 24px;
+}
+
+.whitesense-agents .diagram-badge {
+  width: 170px;
+  font-size: 16px;
+}
+
+.whitesense-agent {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 2px solid var(--color-diagram-border);
+  border-radius: 12px;
+}
+
+.whitesense-agent svg {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 4px 5px rgba(11, 49, 66, 0.16));
+}
+
+.whitesense-agent strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-diagram-navy);
+}
+
+.whitesense-agent span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-diagram-text-sub);
+}
+
+/* 핵심 가치 3가지 */
+.whitesense-values {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+  margin: 30px auto 0;
+}
+
+.whitesense-values li {
+  padding: 22px 14px;
+  text-align: center;
+  background: linear-gradient(120deg, var(--color-diagram-navy-light), var(--color-diagram-navy));
+  border-radius: 14px;
+}
+
+.whitesense-values strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.whitesense-values span {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-diagram-tint);
+}
+
+@media (min-width: 768px) {
+  .whitesense-card {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .whitesense-card__title {
+    font-size: 17px;
+  }
+
+  .whitesense-card .diagram-art {
+    width: 150px;
+  }
+
+  .whitesense-list {
+    padding-right: 20px;
+  }
+
+  .whitesense-values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: none;
+    margin-top: 36px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .whitesense-flow {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8px;
+    max-width: none;
+    margin-top: 56px;
+  }
+
+  .whitesense-card {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    width: auto;
+  }
+
+  .whitesense-card__title {
+    width: 100%;
+    min-height: 68px;
+    padding: 8px 4px;
+    font-size: 15px;
+  }
+
+  .whitesense-card__title br {
+    display: inline;
+  }
+
+  .whitesense-card .diagram-art {
+    width: calc(100% - 36px);
+    max-width: 150px;
+    margin: 26px 0 22px;
+  }
+
+  .whitesense-list {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0 14px 18px;
+  }
+
+  .whitesense-arrow {
+    flex: 0 0 26px;
+    align-self: center;
+    width: 26px;
+    height: 22px;
+    transform: none;
+  }
+
+  .whitesense-agents {
+    flex: 1.25 1 0;
+    justify-content: space-between;
+    min-width: 0;
+    width: auto;
+    margin-top: 0;
+  }
+}
+
+/* =========================================================
+   6-4. DataPro 도식
+   (1) RAG 아키텍처: 사용자 · RAG 엔진 · LLM · 벡터 DB · 문서
+       모바일: 3열(엔진이 왼쪽 세로축) / 768px~: 5열 가로 도식
+   (2) RAG 데이터 처리 과정 5단계
+   ========================================================= */
+.rag-arch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 0.9fr);
+  gap: 10px 0;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.rag-node {
+  justify-self: center;
+  width: 100%;
+  max-width: 230px;
+}
+
+.rag-node .diagram-art {
+  max-width: 150px;
+}
+
+.rag-node .diagram-label {
+  min-height: 0;
+  margin-top: 12px;
+}
+
+.rag-node .diagram-label strong {
+  font-size: 15px;
+}
+
+.rag-node .diagram-label span {
+  font-size: 12px;
+}
+
+/* 배치 (모바일) */
+.rag-client        { grid-column: 1; grid-row: 1; }
+.rag-link--client  { grid-column: 1; grid-row: 2; }
+.rag-core          { grid-column: 1; grid-row: 3; }
+.rag-link--llm     { grid-column: 2; grid-row: 3; }
+.rag-llm           { grid-column: 3; grid-row: 3; }
+.rag-link--db      { grid-column: 1; grid-row: 4; }
+.rag-vector        { grid-column: 1; grid-row: 5; }
+.rag-link--content { grid-column: 2; grid-row: 5; }
+.rag-content       { grid-column: 3; grid-row: 5; }
+
+/* RAG 엔진: 점선 박스로 강조 */
+.rag-core {
+  max-width: 260px;
+  padding: 16px 10px 10px;
+  background: var(--color-diagram-bg);
+  border: 2px dashed var(--color-diagram-navy);
+  border-radius: 20px;
+}
+
+/* 연결 화살표 + 이름표 */
+.rag-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* 세로 연결 (사용자 ↕ 엔진, 엔진 ↕ 벡터 DB): 이름표 - 화살표 - 이름표 가로 배치 */
+.rag-link--client,
+.rag-link--db {
+  flex-direction: row;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.rag-arrow {
+  flex: none;
+  width: 44px;
+  height: 26px;
+}
+
+.rag-link--client .rag-arrow,
+.rag-link--db .rag-arrow {
+  transform: rotate(90deg);
+}
+
+/* 문서 → 벡터 DB: 왼쪽을 가리키는 한 방향 화살표 */
+.rag-link--content .rag-arrow {
+  width: 30px;
+  height: 24px;
+  transform: scaleX(-1);
+}
+
+.rag-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--color-diagram-navy-light);
+  background: #fff;
+  border: 1px solid var(--color-diagram-navy-light);
+  border-radius: var(--radius-pill);
+}
+
+.rag-tag b {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  color: #fff;
+  background: var(--color-diagram-navy);
+  border-radius: 50%;
+}
+
+/* 모바일에서는 이름표 글자를 숨기고 번호만 표시 (아래 단계 설명 참고) */
+.rag-tag em,
+.rag-tag--plain,
+.rag-tag--brand {
+  display: none;
+}
+
+.rag-tag em {
+  font-style: normal;
+}
+
+/* DataPro가 담당하는 구간 표시 (브랜드 레드) */
+.rag-tag--brand {
+  padding: 4px 10px;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* 단계 설명 ①~④ */
+.rag-steps {
+  display: grid;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.rag-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--color-diagram-bg);
+  border-radius: 12px;
+}
+
+.rag-steps b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  color: #fff;
+  background: var(--color-diagram-navy);
+  border-radius: 50%;
+}
+
+.rag-steps strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-diagram-navy);
+}
+
+.rag-steps span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-diagram-text-sub);
+}
+
+@media (min-width: 768px) {
+  .rag-arch {
+    grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1.15fr) 128px minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .rag-client        { grid-column: 1; grid-row: 1; }
+  .rag-link--client  { grid-column: 2; grid-row: 1; }
+  .rag-core          { grid-column: 3; grid-row: 1; }
+  .rag-link--llm     { grid-column: 4; grid-row: 1; }
+  .rag-llm           { grid-column: 5; grid-row: 1; }
+  .rag-link--db      { grid-column: 3; grid-row: 2; }
+  .rag-vector        { grid-column: 3; grid-row: 3; }
+  .rag-link--content { grid-column: 4; grid-row: 3; }
+  .rag-content       { grid-column: 5; grid-row: 3; }
+
+  /* 사용자 ↔ 엔진은 가로 연결로 */
+  .rag-link--client {
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .rag-link--client .rag-arrow {
+    transform: none;
+  }
+
+  .rag-link--db {
+    padding: 14px 0;
+  }
+
+  .rag-tag em,
+  .rag-tag--plain,
+  .rag-tag--brand {
+    display: inline;
+  }
+
+  .rag-tag {
+    padding-right: 9px;
+  }
+
+  .rag-tag--plain {
+    padding: 3px 9px;
+  }
+
+  .rag-tag--brand {
+    padding: 4px 10px;
+  }
+
+  .rag-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .rag-arch {
+    grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1.15fr) 150px minmax(0, 1fr);
+    margin-top: 56px;
+  }
+
+  .rag-node {
+    max-width: 240px;
+  }
+
+  .rag-node .diagram-art {
+    max-width: 170px;
+  }
+
+  .rag-node .diagram-label strong {
+    font-size: 16px;
+  }
+
+  .rag-node .diagram-label span {
+    font-size: 13px;
+  }
+
+  .rag-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- RAG 데이터 처리 과정 (5단계) ---------- */
+.pipeline {
+  display: grid;
+  gap: 40px;
+  max-width: 400px;
+  margin: 40px auto 0;
+}
+
+.pipeline-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 18px 28px;
+  text-align: center;
+  background: #fff;
+  border: 2px solid var(--color-diagram-border);
+  border-radius: 16px;
+}
+
+.pipeline-step__art {
+  width: 120px;
+  height: auto;
+  margin-bottom: 18px;
+  filter: var(--diagram-shadow);
+}
+
+.pipeline-step__num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+}
+
+.pipeline-step__title {
+  margin-top: 4px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--color-diagram-navy);
+}
+
+.pipeline-step__desc {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-diagram-text-sub);
+}
+
+/* 단계 사이 화살표 (모바일: 아래 방향) */
+.pipeline-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: -33px;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  background: var(--color-diagram-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 14px no-repeat;
+  border-radius: 50%;
+  transform: translateX(-50%) rotate(90deg);
+}
+
+@media (min-width: 768px) {
+  .pipeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: none;
+  }
+
+  /* 여러 줄로 배치될 때는 화살표 대신 STEP 번호로 순서를 보여줌 */
+  .pipeline-step:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pipeline {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .pipeline-step {
+    padding: 26px 14px 28px;
+  }
+
+  .pipeline-step__desc br {
+    display: none;
+  }
+
+  /* 단계 사이 화살표 (오른쪽 방향, 칸 사이 가운데) */
+  .pipeline-step:not(:last-child)::after {
+    display: block;
+    top: 50%;
+    right: -16px;
+    bottom: auto;
+    left: auto;
+    transform: translate(50%, -50%);
+  }
+}
+
+@media (min-width: 1200px) {
+  .pipeline-step__desc br {
+    display: inline;
+  }
+}
+
+/* =========================================================
+   7. 하단 도입 문의
+   ========================================================= */
+.product-cta {
+  padding: 56px 0;
+  background: var(--color-bg-alt);
+}
+
+.product-cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.product-cta__title {
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 1024px) {
+  .product-cta {
+    padding: 88px 0;
+  }
+
+  .product-cta__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* =========================================================
+   8. 마우스 오버 효과 (카드, 구성도 요소)
+   - 클릭되는 요소가 아니므로 은은하게: 이동 4px 이하, 0.25초
+   - 마우스가 있는 기기에서만 적용 (터치 기기에서 효과가 남지 않도록)
+   - "동작 줄이기" 설정 사용자에게는 움직임 없이 색·그림자만 변경
+   ========================================================= */
+:root {
+  --hover-lift: -4px;   /* 위로 떠오르는 거리 */
+  --hover-shift: 4px;   /* 오른쪽으로 밀리는 거리 */
+  --hover-scale: 1.08;  /* 아이콘 확대 비율 */
+  --hover-duration: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hover-lift: 0px;
+    --hover-shift: 0px;
+    --hover-scale: 1;
+  }
+}
+
+/* 효과 전환 시간 (모든 기기 공통) */
+.feature-card,
+.feature-card__icon,
+.diagram-node .diagram-art,
+.diagram-label,
+.diagram-label span,
+.multisense-node,
+.whitesense-card,
+.whitesense-agent,
+.whitesense-values li,
+.rag-node .diagram-art,
+.pipeline-step,
+.pipeline-step__art {
+  transition:
+    transform var(--hover-duration) ease,
+    box-shadow var(--hover-duration) ease,
+    filter var(--hover-duration) ease,
+    background-color var(--hover-duration) ease,
+    border-color var(--hover-duration) ease,
+    color var(--hover-duration) ease;
+}
+
+/* 테두리가 생길 자리를 미리 확보 (마우스를 올렸을 때 크기가 변하지 않도록) */
+.feature-card {
+  border: 1px solid transparent;
+}
+
+@media (hover: hover) {
+  /* ---------- 주요 특징 카드 ---------- */
+  .feature-card:hover {
+    background: var(--color-bg);
+    border-color: rgba(230, 58, 37, 0.35);
+    box-shadow: 0 14px 32px rgba(17, 17, 17, 0.08);
+    transform: translateY(var(--hover-lift));
+  }
+
+  .feature-card:hover .feature-card__icon {
+    transform: scale(var(--hover-scale));
+  }
+
+  /* ---------- DocPro 구성도: 일러스트가 떠오르고 이름표가 진해짐 ---------- */
+  .diagram-node:hover .diagram-art {
+    filter: drop-shadow(0 14px 14px rgba(11, 49, 66, 0.26));
+    transform: translateY(var(--hover-lift));
+  }
+
+  .diagram-node:hover .diagram-label,
+  .multisense-node:hover .diagram-label {
+    color: #fff;
+    background: var(--color-diagram-navy);
+  }
+
+  .diagram-node:hover .diagram-label span,
+  .multisense-node:hover .diagram-label span {
+    color: var(--color-diagram-tint);
+  }
+
+  /* ---------- MultiSense 카드 ---------- */
+  .multisense-node:hover {
+    border-color: var(--color-diagram-navy-light);
+    box-shadow: 0 14px 28px rgba(11, 49, 66, 0.14);
+    transform: translateY(var(--hover-lift));
+  }
+
+  /* ---------- WhiteSense 흐름 카드 ---------- */
+  .whitesense-card:hover {
+    box-shadow: 0 14px 28px rgba(11, 49, 66, 0.18);
+    transform: translateY(var(--hover-lift));
+  }
+
+  /* ---------- WhiteSense Agent 항목: 오른쪽으로 살짝 ---------- */
+  .whitesense-agent:hover {
+    border-color: var(--color-diagram-navy-light);
+    box-shadow: 0 8px 18px rgba(11, 49, 66, 0.12);
+    transform: translateX(var(--hover-shift));
+  }
+
+  /* ---------- DataPro: RAG 구성도 일러스트, 처리 단계 카드 ---------- */
+  .rag-node:hover .diagram-art {
+    filter: drop-shadow(0 14px 14px rgba(11, 49, 66, 0.26));
+    transform: translateY(var(--hover-lift));
+  }
+
+  .pipeline-step:hover {
+    border-color: var(--color-diagram-navy-light);
+    box-shadow: 0 14px 28px rgba(11, 49, 66, 0.14);
+    transform: translateY(var(--hover-lift));
+  }
+
+  .pipeline-step:hover .pipeline-step__art {
+    transform: scale(var(--hover-scale));
+  }
+
+  /* ---------- WhiteSense 핵심 가치 ---------- */
+  .whitesense-values li:hover {
+    box-shadow: 0 14px 28px rgba(11, 49, 66, 0.22);
+    filter: brightness(1.15);
+    transform: translateY(var(--hover-lift));
+  }
+}

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNION MultiSense | 멀티 LLM 관리 솔루션 | UNIONPLACE</title>
+  <meta name="description" content="UNION MultiSense는 온프레미스와 클라우드 환경에서 다양한 LLM을 하나로 연결하고, 사용자별 권한·인증·토큰 사용량과 보안 가드레일을 관리하는 멀티 LLM 관리 솔루션입니다.">
+
+  <!-- 공유 미리보기 (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UNIONPLACE">
+  <meta property="og:title" content="UNION MultiSense | 멀티 LLM 관리 솔루션 | UNIONPLACE">
+  <meta property="og:description" content="UNION MultiSense는 온프레미스와 클라우드 환경에서 다양한 LLM을 하나로 연결하고, 사용자별 권한·인증·토큰 사용량과 보안 가드레일을 관리하는 멀티 LLM 관리 솔루션입니다.">
+  <!-- TODO(placeholder): og:image (1200x630 공유용 이미지) 준비되면 추가 -->
+
+  <!-- 다국어 대응 페이지 (hreflang은 전체 URL이어야 함) -->
+  <!-- TODO(placeholder): 최종 도메인이 정해지면 URL 확인 -->
+  <link rel="alternate" hreflang="ko" href="https://www.unionplace.co.kr/products/multisense.html">
+  <link rel="alternate" hreflang="en" href="https://www.unionplace.co.kr/en/products/multisense.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.unionplace.co.kr/products/multisense.html">
+
+  <!-- TODO(placeholder): 파비콘 파일(assets/images/favicon.png 등) 준비되면 추가 -->
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/product.css">
+  <script src="../js/common.js" defer></script>
+</head>
+<body data-section="products">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ===== HEADER START: 모든 페이지 공통 (수정 시 전체 페이지에 동일하게 반영) ===== -->
+  <header id="header" class="site-header">
+    <div class="container container--full site-header__inner">
+      <a class="site-header__logo" href="../">
+        <img src="../assets/images/unionplace-logo.png" alt="UNIONPLACE 홈" width="512" height="232">
+      </a>
+
+      <button class="site-header__toggle" type="button"
+              aria-expanded="false" aria-controls="site-nav"
+              aria-label="메뉴 열기" data-close-label="메뉴 닫기">
+        <span class="site-header__toggle-bar"></span>
+        <span class="site-header__toggle-bar"></span>
+        <span class="site-header__toggle-bar"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="./" data-section="products">Products</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="./codesense.html">CodeSense</a></li>
+              <li><a class="site-nav__sublink" href="./omnisense.html">OmniSense</a></li>
+              <li><a class="site-nav__sublink" href="./datapro.html">DataPro</a></li>
+              <li><a class="site-nav__sublink" href="./docpro.html">DocPro</a></li>
+              <li><a class="site-nav__sublink" href="./multisense.html">MultiSense</a></li>
+              <li><a class="site-nav__sublink" href="./whitesense.html">WhiteSense</a></li>
+              <li><a class="site-nav__sublink" href="./cmp.html">CMP</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../business.html" data-section="business">Business</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="../business.html#ai-solutions">AI Solutions</a></li>
+              <li><a class="site-nav__sublink" href="../business.html#si-sm">SI&amp;SM</a></li>
+              <li><a class="site-nav__sublink" href="../business.html#rnd">R&amp;D</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../aboutus.html" data-section="aboutus">About Us</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="../aboutus.html#overview">개요</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#history">연혁</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#awards">인증 및 수상</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#patents">특허</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#clients">고객사 및 협력사</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#contact">CONTACT</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../esg.html" data-section="esg">ESG</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="../esg.html#ceo-message">CEO 인사말</a></li>
+              <li><a class="site-nav__sublink" href="../esg.html#vision">비전 및 목표</a></li>
+              <li><a class="site-nav__sublink" href="../esg.html#ethics">윤리규범/정책</a></li>
+              <li><a class="site-nav__sublink" href="../esg.html#report">제보하기</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="site-nav__actions">
+          <div class="lang-switch" role="group" aria-label="언어 선택">
+            <!-- 현재 페이지와 같은 파일명의 국문/영문 페이지로 연결. 현재 언어에 aria-current="true" -->
+            <a class="lang-switch__link" href="./multisense.html" lang="ko" aria-current="true">KR</a>
+            <span class="lang-switch__divider" aria-hidden="true"></span>
+            <a class="lang-switch__link" href="../en/products/multisense.html" lang="en">EN</a>
+          </div>
+          <a class="btn btn--primary btn--sm" href="../aboutus.html#contact">Contact Us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== HEADER END ===== -->
+
+  <!-- ======================= 본문 ======================= -->
+  <main id="main">
+    <!-- 상단 배너 -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="page-hero__eyebrow">Products</p>
+        <h1 id="page-title" class="page-hero__title">UNION MultiSense</h1>
+        <p class="page-hero__desc">Multi-LLM Management Solution</p>
+      </div>
+    </section>
+
+    <!-- 제품 탭 -->
+    <nav class="product-tabs" aria-label="제품 목록">
+      <div class="container">
+        <ul class="product-tabs__list">
+          <li><a class="product-tabs__link" href="./codesense.html">CodeSense</a></li>
+          <li><a class="product-tabs__link" href="./omnisense.html">OmniSense</a></li>
+          <li><a class="product-tabs__link" href="./datapro.html">DataPro</a></li>
+          <li><a class="product-tabs__link" href="./docpro.html">DocPro</a></li>
+          <li><a class="product-tabs__link" href="./multisense.html" aria-current="page">MultiSense</a></li>
+          <li><a class="product-tabs__link" href="./whitesense.html">WhiteSense</a></li>
+          <li><a class="product-tabs__link" href="./cmp.html">CMP</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 제품 소개 -->
+    <section class="product-section" aria-labelledby="intro-title">
+      <div class="container product-intro">
+        <div>
+          <p class="product-intro__brand">UNION MultiSense</p>
+          <h2 id="intro-title" class="product-intro__title">다양한 LLM을 하나로 연결하는<br>멀티 LLM 관리 솔루션</h2>
+        </div>
+        <p class="product-intro__desc">UNION MultiSense는 온프레미스와 클라우드 기반의 멀티 LLM 관리 솔루션입니다. API를 통해 다양한 LLM을 연동하고 사용자별 권한, 인증, 토큰 관리를 지원합니다.</p>
+      </div>
+    </section>
+
+    <!-- 주요 특징 -->
+    <section class="product-section" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Key Features</p>
+          <h2 id="features-title" class="section-head__title">MultiSense 주요 특징</h2>
+        </div>
+        <ul class="feature-grid">
+          <li class="feature-card">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="17" width="14" height="14" rx="3"/><circle cx="9" cy="9" r="4"/><circle cx="39" cy="9" r="4"/><circle cx="9" cy="39" r="4"/><circle cx="39" cy="39" r="4"/><path d="M12 12l5 5M36 12l-5 5M12 36l5-5M36 36l-5-5"/></svg>
+            <div>
+              <h3 class="feature-card__title">멀티 LLM 연동</h3>
+              <p class="feature-card__desc">API Gateway를 통한 연동 설정으로 다양한 LLM을 연결해 사용할 수 있습니다.</p>
+            </div>
+          </li>
+          <li class="feature-card">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 28a8 8 0 0 1-1-15.900A12 12 0 0 1 36 13a7.600 7.600 0 0 1 2 14.500"/><rect x="17" y="27" width="18" height="15" rx="3"/><path d="M21 27v-4a5 5 0 0 1 10 0v4M26 33v3"/></svg>
+            <div>
+              <h3 class="feature-card__title">클라우드·폐쇄망 환경 지원</h3>
+              <p class="feature-card__desc">고객사 환경에 맞는 제품을 지원하며, AWS 클라우드 환경에서는 Bedrock API와 연동해 다양한 LLM을 사용할 수 있습니다.</p>
+            </div>
+          </li>
+          <li class="feature-card">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6v36h36"/><path d="M14 34v-8M23 34V20M32 34V12"/><path d="M38 6v8M34 10h8"/></svg>
+            <div>
+              <h3 class="feature-card__title">LLM 선택과 사용량 관리</h3>
+              <p class="feature-card__desc">사용자는 Claude, Gemini, Qwen 등 다양한 LLM을 골라 사용하고, 관리자는 사용자별·부서별 사용량과 토큰을 관리합니다.</p>
+            </div>
+          </li>
+          <li class="feature-card">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z"/><path d="M16 23l6 6 11-12"/></svg>
+            <div>
+              <h3 class="feature-card__title">보안 가드레일</h3>
+              <p class="feature-card__desc">금칙어 등 보안 가드레일을 설정해 사내 전용으로 보안을 유지하며 사용할 수 있도록 지원합니다.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 서비스 아키텍처 -->
+    <section class="product-section" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Service Architecture</p>
+          <h2 id="arch-title" class="section-head__title">MultiSense 서비스 아키텍처</h2>
+          <p class="section-head__desc">온프레미스 sLLM, AWS Bedrock, 외부 LLM API 방식 중 고객사 환경에 맞게 선택하여 사용할 수 있습니다.</p>
+        </div>
+
+        <figure class="arch-figure" aria-label="MultiSense 서비스 아키텍처 구성도">
+          <!-- 도식 공통 색상 및 화살표 -->
+          <svg class="diagram-defs" width="0" height="0" aria-hidden="true">
+            <defs>
+              <linearGradient id="msLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfdae3"/></linearGradient>
+              <linearGradient id="msNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f557a"/><stop offset="1" stop-color="#0b3142"/></linearGradient>
+              <linearGradient id="msSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3d0da"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#bccad5"/></linearGradient>
+              <symbol id="msSwap" viewBox="0 0 56 32"><path d="M4 10h44M40 3l8 7-8 7M52 23H8M16 16l-8 7 8 7" fill="none" stroke="#0b3142" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            </defs>
+          </svg>
+
+          <!-- MultiSense 서비스 아키텍처 도식 : 글자는 diagram-label, multisense-tag 안에서 수정 -->
+          <div class="multisense-arch">
+            <!-- 사용자 화면 -->
+            <div class="multisense-node multisense-user">
+              <svg class="diagram-art" viewBox="0 0 180 140" aria-hidden="true">
+                <path d="M66 100h22l4 20H62z" fill="#c4d1db"/><rect x="48" y="118" width="58" height="8" rx="4" fill="url(#msLight)" stroke="#b4c4d0"/>
+                <rect x="10" y="14" width="134" height="90" rx="9" fill="url(#msLight)" stroke="#aebfcb"/><rect x="17" y="21" width="120" height="72" rx="4" fill="url(#msNavy)"/>
+                <rect x="27" y="31" width="54" height="16" rx="8" fill="#fff"/><path d="M36 39h34" stroke="#8fb0c4" stroke-width="4" stroke-linecap="round"/>
+                <rect x="52" y="54" width="62" height="28" rx="8" fill="#6fc3ea"/><path d="M61 63h42M61 73h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+                <rect x="120" y="48" width="48" height="84" rx="9" fill="url(#msLight)" stroke="#aebfcb"/><rect x="125" y="56" width="38" height="62" rx="3" fill="url(#msNavy)"/>
+                <rect x="130" y="63" width="22" height="10" rx="5" fill="#fff"/><rect x="136" y="79" width="22" height="16" rx="5" fill="#6fc3ea"/><path d="M130 107h28" stroke="#a9c6d6" stroke-width="5" stroke-linecap="round"/><circle cx="144" cy="125" r="3" fill="#9db0be"/>
+              </svg>
+              <p class="diagram-label"><strong>PC / Mobile<br>User Interface</strong><span>사용자 질의 입력 및<br>실시간 에이전트 답변 출력</span></p>
+            </div>
+
+            <!-- 사용자 - 서버 연결선 -->
+            <div class="multisense-link multisense-link--user">
+              <span class="multisense-line multisense-line--both" aria-hidden="true"></span>
+              <svg class="multisense-swap" aria-hidden="true"><use href="#msSwap"/></svg>
+              <span class="multisense-tag">Query / Response</span>
+            </div>
+
+            <!-- AI Agent 서버 -->
+            <div class="multisense-core">
+              <p class="diagram-badge">Agent Core Engine</p>
+              <svg class="diagram-art" viewBox="0 0 220 140" aria-hidden="true">
+                <path d="M50 70H26M50 40H34M170 70h24M170 40h16M50 100H34M170 100h16" stroke="#1f557a" stroke-width="4"/><g fill="#fff" stroke="#0b3142" stroke-width="4"><circle cx="20" cy="70" r="6"/><circle cx="28" cy="40" r="6"/><circle cx="28" cy="100" r="6"/><circle cx="200" cy="70" r="6"/><circle cx="192" cy="40" r="6"/><circle cx="192" cy="100" r="6"/></g>
+                <rect x="50" y="8" width="120" height="124" rx="10" fill="url(#msLight)" stroke="#aebfcb"/>
+                <g fill="url(#msNavy)"><rect x="60" y="18" width="100" height="22" rx="4"/><rect x="60" y="100" width="100" height="22" rx="4"/><rect x="60" y="46" width="100" height="48" rx="6"/></g>
+                <g fill="#6fc3ea"><circle cx="70" cy="29" r="3"/><circle cx="80" cy="29" r="3"/><circle cx="70" cy="111" r="3"/><circle cx="80" cy="111" r="3"/></g><path d="M100 29h48M100 111h48" stroke="#a9c6d6" stroke-width="4" stroke-linecap="round"/>
+                <path d="M110 58v-6" stroke="#fff" stroke-width="3"/><circle cx="110" cy="51" r="3" fill="#e95656"/><rect x="92" y="58" width="36" height="28" rx="8" fill="#fff"/><circle cx="103" cy="70" r="3.500" fill="#1f557a"/><circle cx="117" cy="70" r="3.500" fill="#1f557a"/><path d="M104 79h12" stroke="#1f557a" stroke-width="3" stroke-linecap="round"/><path d="M88 67v10M132 67v10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <p class="multisense-core__title">AI Agent 생성 · Server Orchestration</p>
+              <ul class="multisense-core__list">
+                <li>모델 라우팅</li>
+                <li>보안 가드레일</li>
+                <li>이력 및 사용량 관리</li>
+                <li>컨텍스트 제어</li>
+              </ul>
+              <div class="diagram-bar"><strong>API Gateway 기반 멀티 LLM 통합 연동</strong></div>
+              <span class="multisense-line multisense-line--out" aria-hidden="true"></span>
+            </div>
+
+            <!-- 작은 화면용 화살표 -->
+            <div class="multisense-link multisense-link--llm">
+              <svg class="multisense-swap" aria-hidden="true"><use href="#msSwap"/></svg>
+            </div>
+
+            <!-- 오른쪽 LLM 연동 카드 3개 -->
+            <div class="multisense-targets">
+              <span class="multisense-trunk" aria-hidden="true"></span>
+              <!-- 카드1 : On-Premises sLLM -->
+              <div class="multisense-node multisense-sllm">
+                <span class="multisense-line multisense-line--in" aria-hidden="true"></span>
+                <span class="multisense-tag">Inference Request</span>
+                <svg class="diagram-art" viewBox="0 0 180 120" aria-hidden="true">
+                  <path d="M16 24v84" stroke="#1b4a68" stroke-width="7" stroke-linecap="round"/><path d="M34 100h62" stroke="#1b4a68" stroke-width="9"/><rect x="20" y="34" width="144" height="62" rx="9" fill="url(#msLight)" stroke="#aebfcb"/>
+                  <g fill="url(#msNavy)"><circle cx="54" cy="65" r="23"/><circle cx="112" cy="65" r="23"/></g><g stroke="#cfe2ec" stroke-width="4" stroke-linecap="round"><path d="M54 48v34M37 65h34M42 53l24 24M66 53L42 77M112 48v34M95 65h34M100 53l24 24M124 53l-24 24"/></g><g fill="#fff"><circle cx="54" cy="65" r="6"/><circle cx="112" cy="65" r="6"/></g>
+                  <path d="M116 8h50a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7h-30l-9 9v-9h-11a7 7 0 0 1-7-7V15a7 7 0 0 1 7-7z" fill="#0b3142" stroke="#fff" stroke-width="3"/><text x="141" y="29" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">sLLM</text>
+                </svg>
+                <p class="diagram-label"><strong>On-Premises sLLM</strong><span>내부 GPU 서버에 구축된 <br>sLLM 연동 및 추론 지원</span></p>
+              </div>
+              <!-- 카드2 : AWS Bedrock -->
+              <div class="multisense-node multisense-cloud">
+                <span class="multisense-line multisense-line--in" aria-hidden="true"></span>
+                <span class="multisense-tag">Inference Request</span>
+                <svg class="diagram-art" viewBox="0 0 180 120" role="img" aria-label="AWS">
+                  <path d="M48 110a31 31 0 0 1-5-61.500 46 46 0 0 1 87-9 35.500 35.500 0 0 1 4 70.500z" fill="url(#msLight)" stroke="#a9cbe0" stroke-width="4" stroke-linejoin="round"/>
+                  <!-- AWS 로고 : Font Awesome Free (CC BY 4.0) 도형 사용 -->
+                  <g transform="translate(47 36) scale(.135)">
+                    <path fill="#252f3e" d="M180.41 203.01c-.72 22.65 10.6 32.68 10.88 39.05a8.164 8.164 0 0 1-4.1 6.27l-12.8 8.96a10.66 10.66 0 0 1-5.63 1.92c-.43-.02-8.19 1.83-20.48-25.61a78.608 78.608 0 0 1-62.61 29.45c-16.28.89-60.4-9.24-58.13-56.21-1.59-38.28 34.06-62.06 70.93-60.05 7.1.02 21.6.37 46.99 6.27v-15.62c2.69-26.46-14.7-46.99-44.81-43.91-2.4.01-19.4-.5-45.84 10.11-7.36 3.38-8.3 2.82-10.75 2.82-7.41 0-4.36-21.48-2.94-24.2 5.21-6.4 35.86-18.35 65.94-18.18a76.857 76.857 0 0 1 55.69 17.28 70.285 70.285 0 0 1 17.67 52.36l-.01 69.29zM93.99 235.4c32.43-.47 46.16-19.97 49.29-30.47 2.46-10.05 2.05-16.41 2.05-27.4-9.67-2.32-23.59-4.85-39.56-4.87-15.15-1.14-42.82 5.63-41.74 32.26-1.24 16.79 11.12 31.4 29.96 30.48zm170.92 23.05c-7.86.72-11.52-4.86-12.68-10.37l-49.8-164.65c-.97-2.78-1.61-5.65-1.92-8.58a4.61 4.61 0 0 1 3.86-5.25c.24-.04-2.13 0 22.25 0 8.78-.88 11.64 6.03 12.55 10.37l35.72 140.83 33.16-140.83c.53-3.22 2.94-11.07 12.8-10.24h17.16c2.17-.18 11.11-.5 12.68 10.37l33.42 142.63L420.98 80.1c.48-2.18 2.72-11.37 12.68-10.37h19.72c.85-.13 6.15-.81 5.25 8.58-.43 1.85 3.41-10.66-52.75 169.9-1.15 5.51-4.82 11.09-12.68 10.37h-18.69c-10.94 1.15-12.51-9.66-12.68-10.75L328.67 110.7l-32.78 136.99c-.16 1.09-1.73 11.9-12.68 10.75h-18.3zm273.48 5.63c-5.88.01-33.92-.3-57.36-12.29a12.802 12.802 0 0 1-7.81-11.91v-10.75c0-8.45 6.2-6.9 8.83-5.89 10.04 4.06 16.48 7.14 28.81 9.6 36.65 7.53 52.77-2.3 56.72-4.48 13.15-7.81 14.19-25.68 5.25-34.95-10.48-8.79-15.48-9.12-53.13-21-4.64-1.29-43.7-13.61-43.79-52.36-.61-28.24 25.05-56.18 69.52-55.95 12.67-.01 46.43 4.13 55.57 15.62 1.35 2.09 2.02 4.55 1.92 7.04v10.11c0 4.44-1.62 6.66-4.87 6.66-7.71-.86-21.39-11.17-49.16-10.75-6.89-.36-39.89.91-38.41 24.97-.43 18.96 26.61 26.07 29.7 26.89 36.46 10.97 48.65 12.79 63.12 29.58 17.14 22.25 7.9 48.3 4.35 55.44-19.08 37.49-68.42 34.44-69.26 34.42z"/>
+                    <path fill="#ff9900" d="M578.59 368.94c-70.03 51.72-171.69 79.25-258.49 79.25A469.127 469.127 0 0 1 2.83 327.46c-6.53-5.89-.77-13.96 7.17-9.47a637.37 637.37 0 0 0 316.88 84.12 630.22 630.22 0 0 0 241.59-49.55c11.78-5 21.77 7.8 10.12 16.38zm29.19-33.29c-8.96-11.52-59.28-5.38-81.81-2.69-6.79.77-7.94-5.12-1.79-9.47 40.07-28.17 105.88-20.1 113.44-10.63 7.55 9.47-2.05 75.41-39.56 106.91-5.76 4.87-11.27 2.3-8.71-4.1 8.44-21.25 27.39-68.49 18.43-80.02z"/>
+                  </g>
+                </svg>
+                <p class="diagram-label"><strong>AWS Bedrock</strong><span>AWS 클라우드 기반 <br>GPT, Claude, Llama 등 <br>다양한 LLM 연동</span></p>
+              </div>
+              <!-- 카드3 : External LLM APIs -->
+              <div class="multisense-node multisense-external">
+                <span class="multisense-line multisense-line--in" aria-hidden="true"></span>
+                <span class="multisense-tag">API Call</span>
+                <svg class="diagram-art" viewBox="0 0 180 120" aria-hidden="true">
+                  <circle cx="72" cy="66" r="46" fill="url(#msNavy)"/><g fill="none" stroke="#a9c6d6" stroke-width="3"><ellipse cx="72" cy="66" rx="20" ry="46"/><path d="M26 66h92M33 43h78M33 89h78"/></g>
+                  <path d="M100 80l30-8M96 92l40 14" stroke="#fff" stroke-width="9"/><path d="M96 80l34-8M96 92l40 14" stroke="#1f557a" stroke-width="4"/><g fill="#6fc3ea" stroke="#fff" stroke-width="3"><circle cx="94" cy="86" r="11"/><circle cx="136" cy="70" r="9"/><circle cx="140" cy="106" r="9"/></g>
+                  <path d="M116 8h50a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7h-30l-9 9v-9h-11a7 7 0 0 1-7-7V15a7 7 0 0 1 7-7z" fill="#0b3142" stroke="#fff" stroke-width="3"/><text x="141" y="29" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">API</text>
+                </svg>
+                <p class="diagram-label"><strong>External LLM APIs</strong><span>OpenAI, Anthropic 등 <br>외부 상용 모델 API 연동</span></p>
+              </div>
+            </div>
+
+            <!-- 서버 아래 : Vector DB, 관리자 -->
+            <div class="multisense-sub">
+              <div class="multisense-node multisense-vector">
+                <span class="multisense-drop" aria-hidden="true"></span>
+                <svg class="diagram-art" viewBox="0 0 180 120" aria-hidden="true">
+                  <path d="M38 24v74c0 9 21 16 46 16s46-7 46-16V24z" fill="url(#msSide)" stroke="#aebfcb"/><path d="M38 44c0 9 21 16 46 16s46-7 46-16v8c0 9-21 16-46 16s-46-7-46-16zM38 72c0 9 21 16 46 16s46-7 46-16v8c0 9-21 16-46 16s-46-7-46-16z" fill="#0b3142"/><ellipse cx="84" cy="24" rx="46" ry="16" fill="url(#msLight)" stroke="#aebfcb"/>
+                  <path d="M116 84l30-22M116 84l32 20M146 62l2 42" stroke="#fff" stroke-width="9"/><path d="M116 84l30-22M116 84l32 20M146 62l2 42" stroke="#1f557a" stroke-width="4"/><g fill="#6fc3ea" stroke="#fff" stroke-width="3"><circle cx="116" cy="84" r="10"/><circle cx="146" cy="62" r="10"/><circle cx="148" cy="104" r="10"/></g>
+                </svg>
+                <p class="diagram-label"><strong>Vector DB</strong><span>전문 지식 벡터화 처리</span></p>
+              </div>
+              <div class="multisense-node multisense-admin">
+                <span class="multisense-drop" aria-hidden="true"></span>
+                <span class="multisense-tag">Control &amp; Logs</span>
+                <svg class="diagram-art" viewBox="0 0 180 120" aria-hidden="true">
+                  <circle cx="78" cy="34" r="25" fill="url(#msNavy)"/><path d="M30 114c0-30 20-46 48-46s48 16 48 46z" fill="url(#msNavy)"/>
+                  <path d="M126 48l30 10v20c0 19-13 31-30 38-17-7-30-19-30-38V58z" fill="url(#msLight)" stroke="#aebfcb" stroke-width="2"/><path d="M126 57l22 7v15c0 14-9 22-22 28-13-6-22-14-22-28V64z" fill="url(#msNavy)"/><path d="M115 82l8 8 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p class="diagram-label"><strong>Admin Management</strong><span>사용자 권한 관리, 토큰 한도 설정,<br>로그 모니터링 및 통계 분석</span></p>
+              </div>
+            </div>
+          </div>
+
+        </figure>
+      </div>
+    </section>
+
+    <!-- 하단 도입 문의 -->
+    <section class="product-cta" aria-labelledby="cta-title">
+      <div class="container product-cta__inner">
+        <h2 id="cta-title" class="product-cta__title">유니온플레이스의 MultiSense를 통해<br>다양한 LLM을 한곳에서 관리하세요!</h2>
+        <a class="btn btn--primary btn--lg" href="mailto:union_contact@unionplace.co.kr">
+          데모·도입 상담 신청
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER START: 모든 페이지 공통 (수정 시 전체 페이지에 동일하게 반영) ===== -->
+  <footer id="footer" class="site-footer">
+    <div class="container container--full site-footer__inner">
+      <div class="site-footer__company">
+        <a class="site-footer__logo" href="../">
+          <img src="../assets/images/unionplace-logo-dark.png" alt="UNIONPLACE 홈" width="512" height="232">
+        </a>
+
+        <address class="site-footer__info">
+          <p class="site-footer__company-name">(주)유니온플레이스</p>
+          <!-- TODO(placeholder): 대표이사명, 사업자등록번호 실제 값으로 교체 -->
+          <p class="site-footer__info-row">
+            <span>대표이사 OOO</span>
+            <span>사업자등록번호 000-00-00000</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>서울특별시 구로구 디지털로33길 11, 1302·1303호 (구로동, 에이스테크노타워8차)</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>TEL <a href="tel:02-6959-8870">02-6959-8870</a></span>
+            <span>FAX 02-6959-8871</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>EMAIL <a href="mailto:union_contact@unionplace.co.kr">union_contact@unionplace.co.kr</a></span>
+          </p>
+        </address>
+      </div>
+
+      <nav class="site-footer__sitemap" aria-label="사이트맵">
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="./">Products</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="./codesense.html">CodeSense</a></li>
+            <li><a href="./omnisense.html">OmniSense</a></li>
+            <li><a href="./datapro.html">DataPro</a></li>
+            <li><a href="./docpro.html">DocPro</a></li>
+            <li><a href="./multisense.html">MultiSense</a></li>
+            <li><a href="./whitesense.html">WhiteSense</a></li>
+            <li><a href="./cmp.html">CMP</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="../business.html">Business</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="../business.html#ai-solutions">AI Solutions</a></li>
+            <li><a href="../business.html#si-sm">SI&amp;SM</a></li>
+            <li><a href="../business.html#rnd">R&amp;D</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="../aboutus.html">About Us</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="../aboutus.html#overview">개요</a></li>
+            <li><a href="../aboutus.html#history">연혁</a></li>
+            <li><a href="../aboutus.html#awards">인증 및 수상</a></li>
+            <li><a href="../aboutus.html#patents">특허</a></li>
+            <li><a href="../aboutus.html#clients">고객사 및 협력사</a></li>
+            <li><a href="../aboutus.html#contact">CONTACT</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="../esg.html">ESG</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="../esg.html#ceo-message">CEO 인사말</a></li>
+            <li><a href="../esg.html#vision">비전 및 목표</a></li>
+            <li><a href="../esg.html#ethics">윤리규범/정책</a></li>
+            <li><a href="../esg.html#report">제보하기</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="container container--full site-footer__bottom-inner">
+        <p class="site-footer__copyright">&copy; 2026 UNIONPLACE Co., Ltd. All rights reserved.</p>
+
+        <ul class="social" aria-label="UNIONPLACE 공식 채널">
+          <li>
+            <a class="social__link" href="https://blog.naver.com/unionplace_ai" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 공식 네이버 블로그 (새 탭)">N</a>
+          </li>
+          <li>
+            <a class="social__link" href="https://velog.io/@unionplace" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 기술 블로그 Velog (새 탭)">V</a>
+          </li>
+          <li>
+            <a class="social__link" href="https://www.instagram.com/unionplace_official" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 공식 인스타그램 (새 탭)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== FOOTER END ===== -->
+</body>
+</html>

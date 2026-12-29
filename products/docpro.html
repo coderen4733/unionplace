@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNION DocPro | 생성형 AI 기반 OCR 솔루션 | UNIONPLACE</title>
+  <meta name="description" content="UNION DocPro는 sLLM, VLM, AI OCR 등 생성형 AI 모델로 이미지와 문서 속 문자를 추출하고 의미까지 해석하는 AI OCR 솔루션입니다. 클라우드와 폐쇄망 환경을 모두 지원합니다.">
+
+  <!-- 공유 미리보기 (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UNIONPLACE">
+  <meta property="og:title" content="UNION DocPro | 생성형 AI 기반 OCR 솔루션 | UNIONPLACE">
+  <meta property="og:description" content="UNION DocPro는 sLLM, VLM, AI OCR 등 생성형 AI 모델로 이미지와 문서 속 문자를 추출하고 의미까지 해석하는 AI OCR 솔루션입니다. 클라우드와 폐쇄망 환경을 모두 지원합니다.">
+  <!-- TODO(placeholder): og:image (1200x630 공유용 이미지) 준비되면 추가 -->
+
+  <!-- 다국어 대응 페이지 (hreflang은 전체 URL이어야 함) -->
+  <!-- TODO(placeholder): 최종 도메인이 정해지면 URL 확인 -->
+  <link rel="alternate" hreflang="ko" href="https://www.unionplace.co.kr/products/docpro.html">
+  <link rel="alternate" hreflang="en" href="https://www.unionplace.co.kr/en/products/docpro.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.unionplace.co.kr/products/docpro.html">
+
+  <!-- TODO(placeholder): 파비콘 파일(assets/images/favicon.png 등) 준비되면 추가 -->
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/product.css">
+  <script src="../js/common.js" defer></script>
+</head>
+<body data-section="products">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ===== HEADER START: 모든 페이지 공통 (수정 시 전체 페이지에 동일하게 반영) ===== -->
+  <header id="header" class="site-header">
+    <div class="container container--full site-header__inner">
+      <a class="site-header__logo" href="../">
+        <img src="../assets/images/unionplace-logo.png" alt="UNIONPLACE 홈" width="512" height="232">
+      </a>
+
+      <button class="site-header__toggle" type="button"
+              aria-expanded="false" aria-controls="site-nav"
+              aria-label="메뉴 열기" data-close-label="메뉴 닫기">
+        <span class="site-header__toggle-bar"></span>
+        <span class="site-header__toggle-bar"></span>
+        <span class="site-header__toggle-bar"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="./" data-section="products">Products</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="./codesense.html">CodeSense</a></li>
+              <li><a class="site-nav__sublink" href="./omnisense.html">OmniSense</a></li>
+              <li><a class="site-nav__sublink" href="./datapro.html">DataPro</a></li>
+              <li><a class="site-nav__sublink" href="./docpro.html">DocPro</a></li>
+              <li><a class="site-nav__sublink" href="./multisense.html">MultiSense</a></li>
+              <li><a class="site-nav__sublink" href="./whitesense.html">WhiteSense</a></li>
+              <li><a class="site-nav__sublink" href="./cmp.html">CMP</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../business.html" data-section="business">Business</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="../business.html#ai-solutions">AI Solutions</a></li>
+              <li><a class="site-nav__sublink" href="../business.html#si-sm">SI&amp;SM</a></li>
+              <li><a class="site-nav__sublink" href="../business.html#rnd">R&amp;D</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../aboutus.html" data-section="aboutus">About Us</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="../aboutus.html#overview">개요</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#history">연혁</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#awards">인증 및 수상</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#patents">특허</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#clients">고객사 및 협력사</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#contact">CONTACT</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../esg.html" data-section="esg">ESG</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="../esg.html#ceo-message">CEO 인사말</a></li>
+              <li><a class="site-nav__sublink" href="../esg.html#vision">비전 및 목표</a></li>
+              <li><a class="site-nav__sublink" href="../esg.html#ethics">윤리규범/정책</a></li>
+              <li><a class="site-nav__sublink" href="../esg.html#report">제보하기</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="site-nav__actions">
+          <div class="lang-switch" role="group" aria-label="언어 선택">
+            <!-- 현재 페이지와 같은 파일명의 국문/영문 페이지로 연결. 현재 언어에 aria-current="true" -->
+            <a class="lang-switch__link" href="./docpro.html" lang="ko" aria-current="true">KR</a>
+            <span class="lang-switch__divider" aria-hidden="true"></span>
+            <a class="lang-switch__link" href="../en/products/docpro.html" lang="en">EN</a>
+          </div>
+          <a class="btn btn--primary btn--sm" href="../aboutus.html#contact">Contact Us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== HEADER END ===== -->
+
+  <!-- ======================= 본문 ======================= -->
+  <main id="main">
+    <!-- 상단 배너 -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="page-hero__eyebrow">Products</p>
+        <h1 id="page-title" class="page-hero__title">UNION DocPro</h1>
+        <p class="page-hero__desc">AI-Powered OCR Solution</p>
+      </div>
+    </section>
+
+    <!-- 제품 탭 -->
+    <nav class="product-tabs" aria-label="제품 목록">
+      <div class="container">
+        <ul class="product-tabs__list">
+          <li><a class="product-tabs__link" href="./codesense.html">CodeSense</a></li>
+          <li><a class="product-tabs__link" href="./omnisense.html">OmniSense</a></li>
+          <li><a class="product-tabs__link" href="./datapro.html">DataPro</a></li>
+          <li><a class="product-tabs__link" href="./docpro.html" aria-current="page">DocPro</a></li>
+          <li><a class="product-tabs__link" href="./multisense.html">MultiSense</a></li>
+          <li><a class="product-tabs__link" href="./whitesense.html">WhiteSense</a></li>
+          <li><a class="product-tabs__link" href="./cmp.html">CMP</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 제품 소개 -->
+    <section class="product-section" aria-labelledby="intro-title">
+      <div class="container product-intro">
+        <div>
+          <p class="product-intro__brand">UNION DocPro</p>
+          <h2 id="intro-title" class="product-intro__title">이미지 속 문자를 추출하고<br>의미까지 해석하는 AI OCR 솔루션</h2>
+        </div>
+        <p class="product-intro__desc">UNION DocPro는 생성형 AI 모델(sLLM, VLM, AI OCR) 기술을 이용하여 이미지 안의 문자를 추출하고 의미를 해석하는 제품입니다. 사용자에게 API와 관리 시스템을 제공하며, 고객의 업무 환경에 최적화된 튜닝을 통해 OCR의 정확도를 획기적으로 높였습니다.</p>
+      </div>
+    </section>
+
+    <!-- 주요 특징 -->
+    <section class="product-section" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Key Features</p>
+          <h2 id="features-title" class="section-head__title">DocPro 주요 특징</h2>
+        </div>
+        <ul class="feature-grid">
+          <li class="feature-card">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 12V5M24 12V5M30 12V5M18 43v-7M24 43v-7M30 43v-7M12 18H5M12 24H5M12 30H5M43 18h-7M43 24h-7M43 30h-7"/><path d="M19 29l4-11h2l4 11M20.5 25.5h7"/></svg>
+            <div>
+              <h3 class="feature-card__title">생성형 AI 기반 OCR</h3>
+              <p class="feature-card__desc">sLLM, VLM, AI OCR 모델 등 생성형 AI 모델을 적용해 AI 기술 기반의 OCR을 구현합니다.</p>
+            </div>
+          </li>
+          <li class="feature-card">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 28a8 8 0 0 1-1-15.900A12 12 0 0 1 36 13a7.600 7.600 0 0 1 2 14.500"/><rect x="17" y="27" width="18" height="15" rx="3"/><path d="M21 27v-4a5 5 0 0 1 10 0v4M26 33v3"/></svg>
+            <div>
+              <h3 class="feature-card__title">클라우드·폐쇄망 환경 지원</h3>
+              <p class="feature-card__desc">클라우드 환경 또는 폐쇄망 환경 등 고객사 환경에 맞는 제품을 지원합니다.</p>
+            </div>
+          </li>
+          <li class="feature-card">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 9V5h16l9 9v24h-5"/><path d="M8 11h17l9 9v23H8z"/><path d="M25 11v9h9M14 26h14M14 31h14M14 36h9"/></svg>
+            <div>
+              <h3 class="feature-card__title">다양한 문서의 문자 추출</h3>
+              <p class="feature-card__desc">종이 스캔 등의 이미지와 PDF, Excel, PPT, Word 등 각종 문서에서 문자를 추출합니다.</p>
+            </div>
+          </li>
+          <li class="feature-card">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="10" r="5"/><circle cx="10" cy="34" r="5"/><circle cx="38" cy="34" r="5"/><circle cx="24" cy="26" r="4"/><path d="M24 15v7M20.500 28l-6 3.500M27.500 28l6 3.500M15 34h18"/></svg>
+            <div>
+              <h3 class="feature-card__title">의미와 상관관계 해석</h3>
+              <p class="feature-card__desc">추출한 문자 간의 의미와 상관관계를 해석하며, 고객 업무에 맞는 RAG 또는 모델 파인튜닝이 가능합니다.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 서비스 아키텍처 -->
+    <section class="product-section" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Service Architecture</p>
+          <h2 id="arch-title" class="section-head__title">DocPro 서비스 아키텍처</h2>
+          <p class="section-head__desc">OCR 적용 앱의 요청을 OCR AI Agent가 API Gateway로 받아 OCR AI Model과 연동해 처리하고, 서버 및 DB와 연계하는 구조입니다.</p>
+        </div>
+
+        <figure class="arch-figure" aria-label="DocPro 서비스 아키텍처 구성도">
+          <!-- DocPro 서비스 아키텍처 도식 : 글자는 diagram-label 안에서 수정 -->
+          <svg class="diagram-defs" width="0" height="0" aria-hidden="true">
+            <defs>
+              <linearGradient id="dpLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfdae3"/></linearGradient>
+              <linearGradient id="dpNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f557a"/><stop offset="1" stop-color="#0b3142"/></linearGradient>
+              <linearGradient id="dpSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3d0da"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#bccad5"/></linearGradient>
+              <linearGradient id="dpScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc3ea" stop-opacity="0"/><stop offset="1" stop-color="#6fc3ea" stop-opacity=".55"/></linearGradient>
+              <symbol id="dpSwap" viewBox="0 0 56 32"><path d="M4 10h44M40 3l8 7-8 7M52 23H8M16 16l-8 7 8 7" fill="none" stroke="#0b3142" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            </defs>
+          </svg>
+
+          <div class="docpro-arch">
+            <!-- Client App -->
+            <div class="diagram-node">
+              <svg class="diagram-art" viewBox="0 0 180 140" aria-hidden="true">
+                <g transform="rotate(-7 60 74)"><path d="M24 26h52l18 18v78H24z" fill="url(#dpLight)" stroke="#b4c4d0"/><path d="M76 26v18h18z" fill="#b9cad6"/><path d="M34 56h36M34 68h44M34 80h30M34 92h38" stroke="#7d9db3" stroke-width="5" stroke-linecap="round"/></g>
+                <rect x="82" y="10" width="72" height="122" rx="12" fill="url(#dpLight)" stroke="#aebfcb"/>
+                <rect x="88" y="20" width="60" height="98" rx="5" fill="url(#dpNavy)"/>
+                <rect x="101" y="38" width="34" height="50" rx="2" fill="#fff"/><path d="M107 48h22M107 57h22M107 66h15" stroke="#1f557a" stroke-width="3.500" stroke-linecap="round"/>
+                <path d="M95 42V32h10M131 32h10v10M141 84v10h-10M105 94H95V84" fill="none" stroke="#6fc3ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M95 54h46v20H95z" fill="url(#dpScan)"/><path d="M93 74h50" stroke="#6fc3ea" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="118" cy="106" r="6" fill="#fff"/><circle cx="118" cy="125" r="3" fill="#9db0be"/>
+              </svg>
+              <p class="diagram-label"><strong>Client App</strong><span>OCR 적용 앱</span></p>
+            </div>
+
+            <svg class="diagram-swap" aria-hidden="true"><use href="#dpSwap"/></svg>
+
+            <!-- OCR ENGINE -->
+            <div class="docpro-engine">
+              <p class="diagram-badge">OCR ENGINE</p>
+              <div class="docpro-engine__row">
+                <div class="diagram-node">
+                  <svg class="diagram-art" viewBox="0 0 180 140" aria-hidden="true">
+                    <path d="M78 108h24l4 18H74z" fill="#c4d1db"/><rect x="60" y="124" width="60" height="8" rx="4" fill="url(#dpLight)" stroke="#b4c4d0"/>
+                    <rect x="16" y="16" width="148" height="96" rx="9" fill="url(#dpLight)" stroke="#aebfcb"/><rect x="23" y="23" width="134" height="78" rx="4" fill="url(#dpNavy)"/>
+                    <circle cx="31" cy="30" r="2.500" fill="#f3d98b"/><circle cx="39" cy="30" r="2.500" fill="#f3d98b"/><circle cx="47" cy="30" r="2.500" fill="#bcd6e5"/>
+                    <rect x="32" y="40" width="42" height="52" rx="3" fill="#fff"/><path d="M39 50h28M39 59h28M39 68h18M39 77h24" stroke="#8fb0c4" stroke-width="4" stroke-linecap="round"/><rect x="36" y="55" width="34" height="8" rx="2" fill="#6fc3ea" fill-opacity=".45"/>
+                    <path d="M80 66h12M87 60l6 6-6 6" fill="none" stroke="#6fc3ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M102 48h40M102 60h28M102 72h44M102 84h22" stroke="#a9d8ef" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M128 4h38a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8h-20l-9 9v-9h-9a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8z" fill="#0b3142" stroke="#fff" stroke-width="3"/>
+                    <text x="147" y="27" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">API</text>
+                  </svg>
+                  <p class="diagram-label"><strong>OCR AI Agent</strong><span>API Gateway</span></p>
+                </div>
+
+                <svg class="diagram-swap" aria-hidden="true"><use href="#dpSwap"/></svg>
+
+                <div class="diagram-node">
+                  <svg class="diagram-art" viewBox="0 0 180 140" aria-hidden="true">
+                    <path d="M68 8v18M83 8v18M98 8v18M113 8v18M68 114v18M83 114v18M98 114v18M113 114v18M28 48h18M28 63h18M28 78h18M28 93h18M134 48h18M134 63h18M134 78h18M134 93h18" stroke="#1b4a68" stroke-width="7" stroke-linecap="round"/>
+                    <rect x="42" y="22" width="96" height="96" rx="15" fill="url(#dpLight)" stroke="#aebfcb"/><rect x="52" y="32" width="76" height="76" rx="9" fill="none" stroke="#b9c9d5"/>
+                    <path d="M90 48L68 70l22 22 22-22zM90 48v44M68 70h44" fill="none" stroke="#1f557a" stroke-width="4"/>
+                    <g fill="#fff" stroke="#0b3142" stroke-width="5"><circle cx="90" cy="48" r="7"/><circle cx="68" cy="70" r="7"/><circle cx="112" cy="70" r="7"/><circle cx="90" cy="92" r="7"/></g><circle cx="90" cy="70" r="7" fill="#e95656"/>
+                  </svg>
+                  <p class="diagram-label"><strong>OCR AI Model</strong><span>sLLM, VLM, OCR Model</span></p>
+                </div>
+              </div>
+
+              <!-- GPU 서버 인프라 -->
+              <div class="diagram-bar">
+                <svg viewBox="0 0 74 34" aria-hidden="true"><path d="M3 3v28" stroke="#a9d8ef" stroke-width="4" stroke-linecap="round"/><rect x="7" y="5" width="63" height="22" rx="4" fill="url(#dpLight)"/><path d="M14 30h26" stroke="#a9d8ef" stroke-width="4"/><g fill="#1f557a"><circle cx="24" cy="16" r="8"/><circle cx="53" cy="16" r="8"/></g><g stroke="#fff" stroke-width="2"><path d="M24 10v12M18 16h12M53 10v12M47 16h12"/></g></svg>
+                <strong>GPU SERVER INFRA</strong>
+              </div>
+            </div>
+
+            <svg class="diagram-swap" aria-hidden="true"><use href="#dpSwap"/></svg>
+
+            <!-- Server / DB -->
+            <div class="diagram-node">
+              <svg class="diagram-art" viewBox="0 0 180 140" aria-hidden="true">
+                <rect x="20" y="12" width="70" height="116" rx="8" fill="url(#dpLight)" stroke="#aebfcb"/>
+                <g fill="url(#dpNavy)"><rect x="28" y="22" width="54" height="24" rx="4"/><rect x="28" y="54" width="54" height="24" rx="4"/><rect x="28" y="86" width="54" height="24" rx="4"/></g>
+                <g fill="#6fc3ea"><circle cx="37" cy="34" r="3"/><circle cx="37" cy="66" r="3"/><circle cx="37" cy="98" r="3"/></g><path d="M50 34h24M50 66h24M50 98h24" stroke="#a9c6d6" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 58v62c0 8 19 14 43 14s43-6 43-14V58z" fill="url(#dpSide)" stroke="#aebfcb"/>
+                <path d="M76 76c0 8 19 14 43 14s43-6 43-14v7c0 8-19 14-43 14s-43-6-43-14zM76 98c0 8 19 14 43 14s43-6 43-14v7c0 8-19 14-43 14s-43-6-43-14z" fill="#0b3142"/>
+                <ellipse cx="119" cy="58" rx="43" ry="14" fill="url(#dpLight)" stroke="#aebfcb"/>
+              </svg>
+              <p class="diagram-label"><strong>Server / DB</strong></p>
+            </div>
+          </div>
+
+        </figure>
+      </div>
+    </section>
+
+    <!-- 하단 도입 문의 -->
+    <section class="product-cta" aria-labelledby="cta-title">
+      <div class="container product-cta__inner">
+        <h2 id="cta-title" class="product-cta__title">유니온플레이스의 DocPro를 통해<br>AI 기반 문서 처리를 경험하세요!</h2>
+        <a class="btn btn--primary btn--lg" href="mailto:union_contact@unionplace.co.kr">
+          데모·도입 상담 신청
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER START: 모든 페이지 공통 (수정 시 전체 페이지에 동일하게 반영) ===== -->
+  <footer id="footer" class="site-footer">
+    <div class="container container--full site-footer__inner">
+      <div class="site-footer__company">
+        <a class="site-footer__logo" href="../">
+          <img src="../assets/images/unionplace-logo-dark.png" alt="UNIONPLACE 홈" width="512" height="232">
+        </a>
+
+        <address class="site-footer__info">
+          <p class="site-footer__company-name">(주)유니온플레이스</p>
+          <!-- TODO(placeholder): 대표이사명, 사업자등록번호 실제 값으로 교체 -->
+          <p class="site-footer__info-row">
+            <span>대표이사 OOO</span>
+            <span>사업자등록번호 000-00-00000</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>서울특별시 구로구 디지털로33길 11, 1302·1303호 (구로동, 에이스테크노타워8차)</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>TEL <a href="tel:02-6959-8870">02-6959-8870</a></span>
+            <span>FAX 02-6959-8871</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>EMAIL <a href="mailto:union_contact@unionplace.co.kr">union_contact@unionplace.co.kr</a></span>
+          </p>
+        </address>
+      </div>
+
+      <nav class="site-footer__sitemap" aria-label="사이트맵">
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="./">Products</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="./codesense.html">CodeSense</a></li>
+            <li><a href="./omnisense.html">OmniSense</a></li>
+            <li><a href="./datapro.html">DataPro</a></li>
+            <li><a href="./docpro.html">DocPro</a></li>
+            <li><a href="./multisense.html">MultiSense</a></li>
+            <li><a href="./whitesense.html">WhiteSense</a></li>
+            <li><a href="./cmp.html">CMP</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="../business.html">Business</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="../business.html#ai-solutions">AI Solutions</a></li>
+            <li><a href="../business.html#si-sm">SI&amp;SM</a></li>
+            <li><a href="../business.html#rnd">R&amp;D</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="../aboutus.html">About Us</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="../aboutus.html#overview">개요</a></li>
+            <li><a href="../aboutus.html#history">연혁</a></li>
+            <li><a href="../aboutus.html#awards">인증 및 수상</a></li>
+            <li><a href="../aboutus.html#patents">특허</a></li>
+            <li><a href="../aboutus.html#clients">고객사 및 협력사</a></li>
+            <li><a href="../aboutus.html#contact">CONTACT</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="../esg.html">ESG</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="../esg.html#ceo-message">CEO 인사말</a></li>
+            <li><a href="../esg.html#vision">비전 및 목표</a></li>
+            <li><a href="../esg.html#ethics">윤리규범/정책</a></li>
+            <li><a href="../esg.html#report">제보하기</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="container container--full site-footer__bottom-inner">
+        <p class="site-footer__copyright">&copy; 2026 UNIONPLACE Co., Ltd. All rights reserved.</p>
+
+        <ul class="social" aria-label="UNIONPLACE 공식 채널">
+          <li>
+            <a class="social__link" href="https://blog.naver.com/unionplace_ai" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 공식 네이버 블로그 (새 탭)">N</a>
+          </li>
+          <li>
+            <a class="social__link" href="https://velog.io/@unionplace" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 기술 블로그 Velog (새 탭)">V</a>
+          </li>
+          <li>
+            <a class="social__link" href="https://www.instagram.com/unionplace_official" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 공식 인스타그램 (새 탭)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== FOOTER END ===== -->
+</body>
+</html>

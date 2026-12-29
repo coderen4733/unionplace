@@ -27,13 +27,13 @@
   <link rel="stylesheet" href="./css/index.css">
   <script src="./js/common.js" defer></script>
 </head>
-<body>
+<body data-section="home">
   <a class="skip-link" href="#main">본문 바로가기</a>
 
   <!-- ===== HEADER START: 모든 페이지 공통 (수정 시 전체 페이지에 동일하게 반영) ===== -->
   <header id="header" class="site-header">
     <div class="container container--full site-header__inner">
-      <a class="site-header__logo" href="./index.html">
+      <a class="site-header__logo" href="./">
         <img src="./assets/images/unionplace-logo.png" alt="UNIONPLACE 홈" width="512" height="232">
       </a>
 
@@ -47,18 +47,54 @@
 
       <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
         <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="./products.html">Products</a></li>
-          <li><a class="site-nav__link" href="./business.html">Business</a></li>
-          <li><a class="site-nav__link" href="./aboutus.html">About Us</a></li>
-          <li><a class="site-nav__link" href="./esg.html">ESG</a></li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="./products/" data-section="products">Products</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="./products/codesense.html">CodeSense</a></li>
+              <li><a class="site-nav__sublink" href="./products/omnisense.html">OmniSense</a></li>
+              <li><a class="site-nav__sublink" href="./products/datapro.html">DataPro</a></li>
+              <li><a class="site-nav__sublink" href="./products/docpro.html">DocPro</a></li>
+              <li><a class="site-nav__sublink" href="./products/multisense.html">MultiSense</a></li>
+              <li><a class="site-nav__sublink" href="./products/whitesense.html">WhiteSense</a></li>
+              <li><a class="site-nav__sublink" href="./products/cmp.html">CMP</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="./business.html" data-section="business">Business</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="./business.html#ai-solutions">AI Solutions</a></li>
+              <li><a class="site-nav__sublink" href="./business.html#si-sm">SI&amp;SM</a></li>
+              <li><a class="site-nav__sublink" href="./business.html#rnd">R&amp;D</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="./aboutus.html" data-section="aboutus">About Us</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="./aboutus.html#overview">개요</a></li>
+              <li><a class="site-nav__sublink" href="./aboutus.html#history">연혁</a></li>
+              <li><a class="site-nav__sublink" href="./aboutus.html#awards">인증 및 수상</a></li>
+              <li><a class="site-nav__sublink" href="./aboutus.html#patents">특허</a></li>
+              <li><a class="site-nav__sublink" href="./aboutus.html#clients">고객사 및 협력사</a></li>
+              <li><a class="site-nav__sublink" href="./aboutus.html#contact">CONTACT</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="./esg.html" data-section="esg">ESG</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="./esg.html#ceo-message">CEO 인사말</a></li>
+              <li><a class="site-nav__sublink" href="./esg.html#vision">비전 및 목표</a></li>
+              <li><a class="site-nav__sublink" href="./esg.html#ethics">윤리규범/정책</a></li>
+              <li><a class="site-nav__sublink" href="./esg.html#report">제보하기</a></li>
+            </ul>
+          </li>
         </ul>
 
         <div class="site-nav__actions">
           <div class="lang-switch" role="group" aria-label="언어 선택">
             <!-- 현재 페이지와 같은 파일명의 국문/영문 페이지로 연결. 현재 언어에 aria-current="true" -->
-            <a class="lang-switch__link" href="./index.html" lang="ko" aria-current="true">KR</a>
+            <a class="lang-switch__link" href="./" lang="ko" aria-current="true">KR</a>
             <span class="lang-switch__divider" aria-hidden="true"></span>
-            <a class="lang-switch__link" href="./en/index.html" lang="en">EN</a>
+            <a class="lang-switch__link" href="./en/" lang="en">EN</a>
           </div>
           <a class="btn btn--primary btn--sm" href="./aboutus.html#contact">Contact Us</a>
         </div>
@@ -77,7 +113,7 @@
         <p class="hero__desc">외부 인터넷 연결 없이 사내 환경에서 동작하는 AI 제품과 솔루션으로 데이터 보안과 업무 혁신을 함께 실현합니다.</p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="./aboutus.html#contact">도입 문의하기</a>
-          <a class="btn btn--outline btn--lg" href="./products.html">제품 살펴보기</a>
+          <a class="btn btn--outline btn--lg" href="./products/">제품 살펴보기</a>
         </div>
       </div>
     </section>
@@ -87,40 +123,41 @@
   <footer id="footer" class="site-footer">
     <div class="container container--full site-footer__inner">
       <div class="site-footer__company">
-        <a class="site-footer__logo" href="./index.html">
+        <a class="site-footer__logo" href="./">
           <img src="./assets/images/unionplace-logo-dark.png" alt="UNIONPLACE 홈" width="512" height="232">
         </a>
 
-        <!-- TODO(placeholder): 회사 정보 전체 (법인명, 대표자, 사업자등록번호, 주소, 연락처) 실제 값으로 교체 -->
         <address class="site-footer__info">
           <p class="site-footer__company-name">(주)유니온플레이스</p>
+          <!-- TODO(placeholder): 대표이사명, 사업자등록번호 실제 값으로 교체 -->
           <p class="site-footer__info-row">
             <span>대표이사 OOO</span>
             <span>사업자등록번호 000-00-00000</span>
           </p>
           <p class="site-footer__info-row">
-            <span>서울특별시 OO구 OO로 00, 0층</span>
+            <span>서울특별시 구로구 디지털로33길 11, 1302·1303호 (구로동, 에이스테크노타워8차)</span>
           </p>
           <p class="site-footer__info-row">
-            <span>TEL <a href="tel:02-0000-0000">02-0000-0000</a></span>
-            <span>FAX 02-0000-0000</span>
+            <span>TEL <a href="tel:02-6959-8870">02-6959-8870</a></span>
+            <span>FAX 02-6959-8871</span>
           </p>
           <p class="site-footer__info-row">
-            <span>EMAIL <a href="mailto:example@unionplace.co.kr">example@unionplace.co.kr</a></span>
+            <span>EMAIL <a href="mailto:union_contact@unionplace.co.kr">union_contact@unionplace.co.kr</a></span>
           </p>
         </address>
       </div>
 
       <nav class="site-footer__sitemap" aria-label="사이트맵">
         <div class="site-footer__col">
-          <h2 class="site-footer__title"><a href="./products.html">Products</a></h2>
+          <h2 class="site-footer__title"><a href="./products/">Products</a></h2>
           <ul class="site-footer__menu">
-            <li><a href="./products.html#codesense">CodeSense</a></li>
-            <li><a href="./products.html#omnisense">OmniSense</a></li>
-            <li><a href="./products.html#datapro">DataPro</a></li>
-            <li><a href="./products.html#ttspro">TTSPro</a></li>
-            <li><a href="./products.html#mlsense">MLSense</a></li>
-            <li><a href="./products.html#cmp">CMP</a></li>
+            <li><a href="./products/codesense.html">CodeSense</a></li>
+            <li><a href="./products/omnisense.html">OmniSense</a></li>
+            <li><a href="./products/datapro.html">DataPro</a></li>
+            <li><a href="./products/docpro.html">DocPro</a></li>
+            <li><a href="./products/multisense.html">MultiSense</a></li>
+            <li><a href="./products/whitesense.html">WhiteSense</a></li>
+            <li><a href="./products/cmp.html">CMP</a></li>
           </ul>
         </div>
         <div class="site-footer__col">

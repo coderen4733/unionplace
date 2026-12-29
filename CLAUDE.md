@@ -22,12 +22,18 @@
 ## Directory Structure
 ```text
 unionplace/
-├── index.html          # 국문(KR) 페이지는 루트에 배치 (index, products, business, aboutus, esg)
-├── products.html
+├── index.html          # 국문(KR) 메인. 한 페이지로 된 메뉴(business, aboutus, esg)는 루트에 배치
+├── business.html
+├── ...
+├── products/           # 제품 페이지 묶음 → 주소: /products/, /products/docpro.html
+│   ├── index.html      # 제품 목록 페이지
+│   ├── docpro.html     # 제품 상세 페이지 ({제품명 소문자}.html)
+│   └── ...
 ├── ...
 ├── en/                 # 영문(EN) 페이지: 루트의 국문 페이지와 "같은 파일명"으로 1:1 대응
 │   ├── index.html
-│   ├── products.html
+│   ├── products/
+│   │   └── docpro.html
 │   └── ...
 ├── css/                # 스타일시트 (국문/영문 공용)
 ├── js/                 # 바닐라 자바스크립트 로직 (국문/영문 공용)
@@ -39,7 +45,7 @@ unionplace/
 
 ## 다국어 (KR/EN)
 - **방식:** 국문 페이지는 루트(`/`), 영문 페이지는 `/en/` 하위 폴더에 별도 HTML로 작성합니다. (JS로 텍스트를 치환하는 방식은 사용하지 않음)
-- **1:1 파일 대응:** 모든 국문 페이지는 `/en/`에 같은 파일명의 영문 페이지를 가져야 합니다. (예: `products.html` ↔ `en/products.html`) 헤더의 KR/EN 전환 버튼은 이 규칙을 이용해 현재 페이지의 대응 페이지로 이동합니다.
+- **1:1 파일 대응:** 모든 국문 페이지는 `/en/`에 같은 파일명의 영문 페이지를 가져야 합니다. (예: `products/docpro.html` ↔ `en/products/docpro.html`) 헤더의 KR/EN 전환 버튼은 이 규칙을 이용해 현재 페이지의 대응 페이지로 이동합니다.
 - **언어 선언:** 국문 페이지는 `<html lang="ko">`, 영문 페이지는 `<html lang="en">`으로 선언합니다.
 - **SEO:** 각 페이지 `<head>`에 서로의 대응 페이지를 가리키는 `<link rel="alternate" hreflang="ko">`, `<link rel="alternate" hreflang="en">`을 넣습니다.
 - **공용 리소스:** `css/`, `js/`, `assets/`는 국문/영문이 함께 사용하며, 언어별로 복제하지 않습니다.
@@ -49,8 +55,14 @@ unionplace/
 ### 1. 경로 규칙 (중요)
 - **`/`로 시작하는 절대 경로 금지:** GitHub Pages는 사이트를 `/unionplace/` 같은 하위 경로로 서비스하므로 `/assets/...` 형태의 경로는 깨집니다. 항상 상대 경로를 사용합니다.
 - **페이지 위치 기준 상대 경로:** 모든 경로(헤더·푸터 포함)는 그 페이지 파일의 위치를 기준으로 작성합니다.
-  - 루트의 국문 페이지: `./css/base.css`, `./assets/images/unionplace-logo.png`, `./products.html`, `./en/products.html`
-  - `/en/`의 영문 페이지: `../css/base.css`, `../assets/images/unionplace-logo.png`, `./products.html`(같은 폴더의 영문 페이지), `../products.html`(국문 페이지)
+  - 루트의 국문 페이지(`index.html`): `./css/base.css`, `./business.html`, `./products/docpro.html`
+  - 국문 제품 페이지(`products/docpro.html`): `../css/base.css`, `../business.html`, `./whitesense.html`(같은 폴더의 다른 제품)
+  - 영문 페이지(`en/business.html`): `../css/base.css`, `./esg.html`(같은 폴더의 영문 페이지), `../business.html`(국문 페이지)
+  - 영문 제품 페이지(`en/products/docpro.html`): `../../css/base.css`, `../index.html` 대신 `../`(영문 메인)
+- **폴더의 대표 페이지(`index.html`)는 폴더 주소로 링크합니다.** 주소에 `index.html`이 붙지 않게 하기 위함입니다. (검색엔진이 `/products/`와 `/products/index.html`을 다른 주소로 보지 않도록)
+  - 올바른 예: 홈 `./` 또는 `../`, 제품 목록 `./products/`, 영문 메인 `./en/`
+  - 잘못된 예: `./index.html`, `./products/index.html`
+- **`.html` 확장자는 붙입니다.** (`./products/docpro.html`) 확장자 없는 주소는 호스팅에 따라 동작하지 않을 수 있음
 - **파일 및 폴더 네이밍:** 모든 파일명과 폴더명은 소문자와 하이픈(`-`)만 사용합니다. (예: `company-brochure.pdf`)
 
 ### 2. 공통 헤더·푸터 (각 페이지에 직접 작성)
@@ -58,15 +70,20 @@ unionplace/
 - 헤더와 푸터는 `<!-- ===== HEADER START ... ===== -->` ~ `<!-- ===== HEADER END ===== -->`, `<!-- ===== FOOTER START ... ===== -->` ~ `<!-- ===== FOOTER END ===== -->` 주석으로 감쌉니다.
 - 헤더나 푸터를 수정할 때는 **모든 페이지(국문·영문)에 같은 변경을 반영**합니다. 국문 페이지끼리, 영문 페이지끼리는 경로와 KR/EN 링크를 제외하고 내용이 같아야 합니다.
 - 페이지마다 달라지는 부분:
-  - 경로: 국문 페이지는 `./`, 영문 페이지는 `../`로 시작 (경로 규칙 참고)
-  - KR/EN 전환 링크: 현재 페이지와 같은 파일명의 국문/영문 페이지를 HTML에 직접 적고, 현재 언어 링크에 `aria-current="true"`를 붙입니다. (예: `products.html`의 EN 링크 → `./en/products.html`, `en/products.html`의 KR 링크 → `../products.html`)
-- 현재 페이지 메뉴 강조(`aria-current="page"`)와 모바일 메뉴 열기/닫기는 `js/common.js`가 처리합니다.
+  - 경로: 페이지가 있는 폴더 깊이에 따라 `./`, `../`, `../../`로 달라짐 (경로 규칙 참고)
+  - KR/EN 전환 링크: 현재 페이지와 같은 위치의 국문/영문 페이지를 HTML에 직접 적고, 현재 언어 링크에 `aria-current="true"`를 붙입니다. (예: `products/docpro.html`의 EN 링크 → `../en/products/docpro.html`, `en/products/docpro.html`의 KR 링크 → `../../products/docpro.html`)
+- 현재 페이지 메뉴 강조와 모바일 메뉴 열기/닫기는 `js/common.js`가 처리합니다.
+  - 메뉴 주소와 현재 주소가 같으면 `aria-current="page"`
+  - 하위 페이지는 `<body data-section="products">`처럼 속한 메뉴를 적습니다. 헤더 메뉴 링크의 `data-section` 값과 같으면 그 메뉴가 강조됩니다. (값: `home`, `products`, `business`, `aboutus`, `esg`)
 - 로컬에서는 VS Code Live Server로 실행해 확인합니다.
 
 ### 3. 스타일 (CSS)
 - `css/base.css`: 디자인 토큰(CSS 변수), 리셋, 공통 유틸리티(`.container`, `.btn` 등). 모든 페이지가 불러옵니다.
 - `css/layout.css`: 헤더·푸터 등 공통 레이아웃. 모든 페이지가 불러옵니다.
-- `css/{페이지명}.css`: 해당 페이지 전용 스타일 (예: `index.css`, `products.css`). 국문/영문이 같은 파일을 씁니다.
+- `css/{페이지명}.css`: 해당 페이지 전용 스타일 (예: `index.css`). 국문/영문이 같은 파일을 씁니다.
+- `css/product.css`: 제품 상세 페이지(`products/*.html`) 공통 스타일.
+- 폰트: Pretendard 서브셋(`assets/fonts/`, 400/600/700/800)을 `base.css`의 `@font-face`로 불러옵니다. 그 외 굵기는 쓰지 않습니다.
+- 제품 구성도(SVG 도식)는 기존 홈페이지의 네이비 계열 색상을 유지하며, `base.css`의 `--color-diagram-*` 변수를 사용합니다.
 - 색상, 폰트, 간격 등은 값을 직접 쓰지 않고 `base.css`의 CSS 변수(`var(--color-primary)` 등)를 사용합니다.
 - 브랜드 색상은 로고에서 추출한 레드 `#E63A25`, 그레이 `#808284`입니다.
 - 폭 규칙: 헤더·푸터는 화면 전체 폭(`.container.container--full`), 본문 콘텐츠는 최대 1200px(`.container`)을 씁니다. 좌우 여백은 모바일 20px / 태블릿 32px / 데스크톱 40px입니다. (lomin.ai 참고)
@@ -91,19 +108,27 @@ unionplace/
 
 
 ## Pages
-각 페이지의 하위 섹션에는 아래의 고정된 앵커 ID를 붙입니다. 푸터 사이트맵과 헤더 링크가 이 ID로 이동하므로, 바꿀 때는 링크도 함께 수정합니다. (국문/영문 동일)
+각 페이지의 하위 섹션에는 아래의 고정된 앵커 ID를 붙입니다. (제품은 섹션이 아니라 페이지 단위) 푸터 사이트맵과 헤더 링크가 이 ID로 이동하므로, 바꿀 때는 링크도 함께 수정합니다. (국문/영문 동일)
 
-페이지는 크게 `index.html`, `products.html`, `business.html`, `aboutus.html`, `esg.html`로 나눠질 것 같습니다. 이는 개발하면서 변경될 수도 있고, 하나의 페이지가 여러개로 쪼개질 수도 있습니다. 헤더와 푸터는 `index.html`에서 만든 것을 다른 모든 페이지에 그대로 복사해 사용합니다. ("공통 헤더·푸터" 규칙 참고)
+페이지는 크게 `index.html`, `products/`, `business.html`, `aboutus.html`, `esg.html`로 나눠질 것 같습니다. 이는 개발하면서 변경될 수도 있고, 하나의 페이지가 여러개로 쪼개질 수도 있습니다. 헤더와 푸터는 `index.html`에서 만든 것을 다른 모든 페이지에 그대로 복사해 사용합니다. ("공통 헤더·푸터" 규칙 참고)
 
 ### 1. index.html
 - 홈페이지에서 가장 처음에 보여지는 페이지입니다.
 - 헤더의 회사 로고를 클릭해도 여기로 오게 됩니다.
 - 공통 헤더와 푸터의 기준 페이지입니다. 다른 페이지는 여기의 헤더·푸터를 복사해 사용합니다.
 
-### 2. products.html
-- 자사 제품 및 솔루션을 소개하는 페이지입니다.
-- 자사 제품에는 CodeSense, OmniSense, DataPro, TTSPro, MLSense, CMP가 있습니다.
-- 섹션 앵커 ID: `#codesense`, `#omnisense`, `#datapro`, `#ttspro`, `#mlsense`, `#cmp`
+### 2. products/ (제품 목록 + 제품 상세)
+- `products/index.html`: 전체 제품을 한눈에 소개하는 목록 페이지입니다. 주소는 `/products/` (아직 미작성)
+- 제품마다 상세 페이지를 따로 둡니다: `products/{제품명 소문자}.html` (예: `products/docpro.html` → 주소 `/products/docpro.html`, 영문은 `en/products/docpro.html`)
+- 현재 제품: CodeSense, OmniSense, DataPro, DocPro, MultiSense, WhiteSense, CMP
+  - TTSPro, MLSense는 현재 제외 (추후 복구 가능)
+  - 작성 완료(국문): DataPro, DocPro, MultiSense, WhiteSense
+  - DataPro는 PPT 자료 기준으로 작성했으며, 주요 특징과 서비스 아키텍처 사이에 "RAG 데이터 처리 과정"(5단계) 섹션이 추가로 있습니다. (DataPro의 핵심 기능을 먼저 보여주고, 전체 RAG 구조는 그다음에 보여주는 순서)
+- 제품 상세 페이지 구성: 상단 배너(`page-hero`) → 제품 탭(`product-tabs`, 전체 제품 목록) → 제품 소개 → 주요 특징 → 서비스 아키텍처 → 하단 도입 문의
+- 제품 탭, 푸터 사이트맵의 제품 목록은 위 제품 목록과 순서가 같아야 합니다. 제품을 추가·삭제하면 모든 페이지의 제품 탭과 푸터를 함께 수정합니다.
+- 하단 도입 문의 버튼은 `mailto:union_contact@unionplace.co.kr`로 연결합니다.
+- 카드와 구성도 요소에는 은은한 마우스 오버 효과를 줍니다. (`product.css` 8번: 4px 이하 이동, 0.25초, 마우스 기기에서만, "동작 줄이기" 설정 시 움직임 없음) 클릭되지 않는 요소이므로 커서 모양은 바꾸지 않습니다.
+- 내용(문구, SVG 도식)은 기존 홈페이지 소스(`My-Web-dev/products/product_*.html`)에서 가져옵니다.
 
 ### 3. business.html
 - 자사 사업 영역을 소개하는 페이지입니다.
@@ -125,8 +150,9 @@ unionplace/
 
 ### 6. 공통 헤더 (header)
 - 모든 페이지에 직접 작성하는 공통 header 부분입니다.
-- 좌측: 로고 (클릭 시 같은 언어의 `index.html`로 이동: 국문은 `index.html`, 영문은 `en/index.html`)
+- 좌측: 로고 (클릭 시 같은 언어의 메인으로 이동: 국문은 사이트 루트 `/`, 영문은 `/en/`)
 - 우측: Products, Business, About Us, ESG 메뉴버튼, KR/EN 전환버튼(현재 페이지와 같은 파일명의 다른 언어 페이지로 이동), Contact Us 버튼
+- 하위 메뉴: 데스크톱에서는 메뉴에 마우스를 올리거나 키보드로 포커스하면 아래로 드롭다운이 열립니다. 모바일·태블릿 메뉴 패널에서는 항상 펼쳐서(2열) 보여줍니다. 하위 메뉴 항목은 푸터 사이트맵과 같게 유지합니다.
 
 ### 7. 공통 푸터 (footer)
 - 모든 페이지에 직접 작성하는 공통 footer 부분입니다.
