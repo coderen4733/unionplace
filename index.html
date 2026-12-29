@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIONPLACE | 폐쇄망을 위한 로컬 AI 솔루션</title>
+  <!-- TODO(placeholder): 실제 회사 소개 문구로 교체 -->
+  <meta name="description" content="UNIONPLACE는 폐쇄망 환경의 기업과 기관을 위한 로컬 AI 제품과 솔루션을 제공합니다.">
+
+  <!-- 공유 미리보기 (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UNIONPLACE">
+  <meta property="og:title" content="UNIONPLACE | 폐쇄망을 위한 로컬 AI 솔루션">
+  <meta property="og:description" content="UNIONPLACE는 폐쇄망 환경의 기업과 기관을 위한 로컬 AI 제품과 솔루션을 제공합니다.">
+  <!-- TODO(placeholder): og:image (1200x630 공유용 이미지) 준비되면 추가 -->
+
+  <!-- 다국어 대응 페이지 (hreflang은 전체 URL이어야 함) -->
+  <!-- TODO(placeholder): 최종 도메인이 정해지면 URL 확인 -->
+  <link rel="alternate" hreflang="ko" href="https://www.unionplace.co.kr/">
+  <link rel="alternate" hreflang="en" href="https://www.unionplace.co.kr/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.unionplace.co.kr/">
+
+  <!-- TODO(placeholder): 파비콘 파일(assets/images/favicon.png 등) 준비되면 추가 -->
+
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/index.css">
+  <script src="./js/common.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ===== HEADER START: 모든 페이지 공통 (수정 시 전체 페이지에 동일하게 반영) ===== -->
+  <header id="header" class="site-header">
+    <div class="container container--full site-header__inner">
+      <a class="site-header__logo" href="./index.html">
+        <img src="./assets/images/unionplace-logo.png" alt="UNIONPLACE 홈" width="512" height="232">
+      </a>
+
+      <button class="site-header__toggle" type="button"
+              aria-expanded="false" aria-controls="site-nav"
+              aria-label="메뉴 열기" data-close-label="메뉴 닫기">
+        <span class="site-header__toggle-bar"></span>
+        <span class="site-header__toggle-bar"></span>
+        <span class="site-header__toggle-bar"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="./products.html">Products</a></li>
+          <li><a class="site-nav__link" href="./business.html">Business</a></li>
+          <li><a class="site-nav__link" href="./aboutus.html">About Us</a></li>
+          <li><a class="site-nav__link" href="./esg.html">ESG</a></li>
+        </ul>
+
+        <div class="site-nav__actions">
+          <div class="lang-switch" role="group" aria-label="언어 선택">
+            <!-- 현재 페이지와 같은 파일명의 국문/영문 페이지로 연결. 현재 언어에 aria-current="true" -->
+            <a class="lang-switch__link" href="./index.html" lang="ko" aria-current="true">KR</a>
+            <span class="lang-switch__divider" aria-hidden="true"></span>
+            <a class="lang-switch__link" href="./en/index.html" lang="en">EN</a>
+          </div>
+          <a class="btn btn--primary btn--sm" href="./aboutus.html#contact">Contact Us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== HEADER END ===== -->
+
+  <!-- ======================= 본문 ======================= -->
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <!-- TODO(placeholder): 메인 카피 문구 확정 후 교체 -->
+        <p class="hero__eyebrow">On-Premise AI for Closed Networks</p>
+        <h1 id="hero-title" class="hero__title">폐쇄망에서도 안전하게,<br>기업을 위한 로컬 AI</h1>
+        <p class="hero__desc">외부 인터넷 연결 없이 사내 환경에서 동작하는 AI 제품과 솔루션으로 데이터 보안과 업무 혁신을 함께 실현합니다.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="./aboutus.html#contact">도입 문의하기</a>
+          <a class="btn btn--outline btn--lg" href="./products.html">제품 살펴보기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER START: 모든 페이지 공통 (수정 시 전체 페이지에 동일하게 반영) ===== -->
+  <footer id="footer" class="site-footer">
+    <div class="container container--full site-footer__inner">
+      <div class="site-footer__company">
+        <a class="site-footer__logo" href="./index.html">
+          <img src="./assets/images/unionplace-logo-dark.png" alt="UNIONPLACE 홈" width="512" height="232">
+        </a>
+
+        <!-- TODO(placeholder): 회사 정보 전체 (법인명, 대표자, 사업자등록번호, 주소, 연락처) 실제 값으로 교체 -->
+        <address class="site-footer__info">
+          <p class="site-footer__company-name">(주)유니온플레이스</p>
+          <p class="site-footer__info-row">
+            <span>대표이사 OOO</span>
+            <span>사업자등록번호 000-00-00000</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>서울특별시 OO구 OO로 00, 0층</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>TEL <a href="tel:02-0000-0000">02-0000-0000</a></span>
+            <span>FAX 02-0000-0000</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>EMAIL <a href="mailto:example@unionplace.co.kr">example@unionplace.co.kr</a></span>
+          </p>
+        </address>
+      </div>
+
+      <nav class="site-footer__sitemap" aria-label="사이트맵">
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="./products.html">Products</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="./products.html#codesense">CodeSense</a></li>
+            <li><a href="./products.html#omnisense">OmniSense</a></li>
+            <li><a href="./products.html#datapro">DataPro</a></li>
+            <li><a href="./products.html#ttspro">TTSPro</a></li>
+            <li><a href="./products.html#mlsense">MLSense</a></li>
+            <li><a href="./products.html#cmp">CMP</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="./business.html">Business</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="./business.html#ai-solutions">AI Solutions</a></li>
+            <li><a href="./business.html#si-sm">SI&amp;SM</a></li>
+            <li><a href="./business.html#rnd">R&amp;D</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="./aboutus.html">About Us</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="./aboutus.html#overview">개요</a></li>
+            <li><a href="./aboutus.html#history">연혁</a></li>
+            <li><a href="./aboutus.html#awards">인증 및 수상</a></li>
+            <li><a href="./aboutus.html#patents">특허</a></li>
+            <li><a href="./aboutus.html#clients">고객사 및 협력사</a></li>
+            <li><a href="./aboutus.html#contact">CONTACT</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="./esg.html">ESG</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="./esg.html#ceo-message">CEO 인사말</a></li>
+            <li><a href="./esg.html#vision">비전 및 목표</a></li>
+            <li><a href="./esg.html#ethics">윤리규범/정책</a></li>
+            <li><a href="./esg.html#report">제보하기</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="container container--full site-footer__bottom-inner">
+        <p class="site-footer__copyright">&copy; 2026 UNIONPLACE Co., Ltd. All rights reserved.</p>
+
+        <ul class="social" aria-label="UNIONPLACE 공식 채널">
+          <li>
+            <a class="social__link" href="https://blog.naver.com/unionplace_ai" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 공식 네이버 블로그 (새 탭)">N</a>
+          </li>
+          <li>
+            <a class="social__link" href="https://velog.io/@unionplace" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 기술 블로그 Velog (새 탭)">V</a>
+          </li>
+          <li>
+            <a class="social__link" href="https://www.instagram.com/unionplace_official" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 공식 인스타그램 (새 탭)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== FOOTER END ===== -->
+</body>
+</html>

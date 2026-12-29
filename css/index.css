@@ -1,0 +1,45 @@
+/* =========================================================
+   index.css: 메인 페이지 전용 스타일 (국문/영문 공용)
+   ========================================================= */
+
+/* ---------- 히어로 ---------- */
+.hero {
+  padding: 88px 0 96px;
+  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-alt) 100%);
+}
+
+.hero__eyebrow {
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.hero__title {
+  font-size: clamp(32px, 5.2vw, 60px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.hero__desc {
+  max-width: 640px;
+  margin-top: 20px;
+  font-size: clamp(16px, 1.6vw, 19px);
+  color: var(--color-text-sub);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: 140px 0 150px;
+  }
+}

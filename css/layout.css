@@ -1,0 +1,322 @@
+/* =========================================================
+   layout.css: 헤더, 푸터 등 모든 페이지 공통 레이아웃
+   ========================================================= */
+
+/* =========================================================
+   헤더
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.site-header__logo img {
+  width: auto;
+  height: 34px;
+}
+
+/* ---------- 햄버거 버튼 (모바일, 태블릿) ---------- */
+.site-header__toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+}
+
+.site-header__toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--color-text);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* 메뉴가 열리면 세 줄 → X 모양 (막대 높이 2px + 간격 5px = 7px 이동) */
+.nav-open .site-header__toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-open .site-header__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-open .site-header__toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 메뉴: 모바일, 태블릿에서는 헤더 아래 전체 화면 패널 ---------- */
+.site-nav {
+  display: none;
+  position: fixed;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 16px var(--container-padding) 40px;
+  background: var(--color-bg);
+  overflow-y: auto;
+}
+
+.nav-open .site-nav {
+  display: block;
+}
+
+/* 메뉴가 열려 있는 동안 뒤 페이지 스크롤 막기 */
+body.nav-open {
+  overflow: hidden;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 16px 0;
+  font-size: 20px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-border);
+  transition: color var(--transition);
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current="page"] {
+  color: var(--color-primary);
+}
+
+.site-nav__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+/* ---------- KR / EN 전환 ---------- */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.lang-switch__link {
+  padding: 4px 2px;
+  transition: color var(--transition);
+}
+
+.lang-switch__link:hover,
+.lang-switch__link[aria-current="true"] {
+  color: var(--color-text);
+}
+
+.lang-switch__divider {
+  width: 1px;
+  height: 12px;
+  background: var(--color-border);
+}
+
+/* ---------- 데스크톱: 가로 메뉴 ---------- */
+@media (min-width: 1024px) {
+  .site-header__logo img {
+    height: 40px;
+  }
+
+  .site-header__toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    position: static;
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: 40px;
+  }
+
+  .site-nav__link {
+    padding: 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 0;
+  }
+
+  .site-nav__actions {
+    gap: 24px;
+    margin-top: 0;
+  }
+}
+
+/* =========================================================
+   푸터
+   ========================================================= */
+.site-footer {
+  padding-top: 40px;
+  font-size: 14px;
+  color: var(--color-footer-text);
+  background: var(--color-footer-bg);
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: 48px;
+  padding-bottom: 32px;
+}
+
+.site-footer__logo img {
+  width: auto;
+  height: 40px;
+}
+
+.site-footer__info {
+  margin-top: 24px;
+  line-height: 1.9;
+}
+
+.site-footer__company-name {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-footer-heading);
+}
+
+/* 정보 항목 사이 구분선 (예: 대표이사 OOO | 사업자등록번호 ...) */
+.site-footer__info-row > span:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 10px;
+  margin: 0 10px;
+  background: var(--color-footer-border);
+  vertical-align: middle;
+}
+
+.site-footer__info a:hover {
+  color: var(--color-footer-heading);
+}
+
+/* ---------- 사이트맵 ---------- */
+.site-footer__sitemap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px 24px;
+}
+
+.site-footer__title {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-footer-heading);
+}
+
+.site-footer__menu li + li {
+  margin-top: 8px;
+}
+
+.site-footer__menu a,
+.site-footer__title a {
+  transition: color var(--transition);
+}
+
+.site-footer__menu a:hover,
+.site-footer__title a:hover {
+  color: var(--color-footer-heading);
+}
+
+/* ---------- 하단: 저작권, SNS ---------- */
+.site-footer__bottom {
+  border-top: 1px solid var(--color-footer-border);
+}
+
+.site-footer__bottom-inner {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 20px;
+  padding-block: 24px;
+}
+
+.site-footer__copyright {
+  font-size: 13px;
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+}
+
+.social__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-footer-text);
+  border: 1px solid var(--color-footer-border);
+  border-radius: 50%;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.social__link:hover {
+  color: var(--color-footer-heading);
+  border-color: var(--color-footer-heading);
+}
+
+.social__link svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 768px) {
+  .site-footer__sitemap {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .site-footer__bottom-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* 왼쪽 회사 정보 / 오른쪽 사이트맵을 양 끝으로 배치 */
+  .site-footer__inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 64px;
+  }
+
+  /* 사이트맵 열은 내용 너비만큼만 차지하고 오른쪽 끝에 붙음 */
+  .site-footer__sitemap {
+    display: flex;
+    gap: 64px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-footer__sitemap {
+    gap: 88px;
+  }
+}
