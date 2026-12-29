@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNION CodeSense | 폐쇄망 AI 코드 어시스턴트 | UNIONPLACE</title>
+  <meta name="description" content="UNION CodeSense는 자체 개발한 sLLM과 RAG를 기반으로 기업 폐쇄망(내부망)에 구축해 사용하는 AI 코드 어시스턴트입니다. IDE 플러그인으로 코드 개발을 지원하고, UniSense 관리자 시스템으로 사용자와 모델 정책을 관리합니다.">
+
+  <!-- 공유 미리보기 (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UNIONPLACE">
+  <meta property="og:title" content="UNION CodeSense | 폐쇄망 AI 코드 어시스턴트 | UNIONPLACE">
+  <meta property="og:description" content="UNION CodeSense는 자체 개발한 sLLM과 RAG를 기반으로 기업 폐쇄망(내부망)에 구축해 사용하는 AI 코드 어시스턴트입니다. IDE 플러그인으로 코드 개발을 지원하고, UniSense 관리자 시스템으로 사용자와 모델 정책을 관리합니다.">
+  <!-- TODO(placeholder): og:image (1200x630 공유용 이미지) 준비되면 추가 -->
+
+  <!-- 다국어 대응 페이지 (hreflang은 전체 URL이어야 함) -->
+  <!-- TODO(placeholder): 최종 도메인이 정해지면 URL 확인 -->
+  <link rel="alternate" hreflang="ko" href="https://www.unionplace.co.kr/products/codesense.html">
+  <link rel="alternate" hreflang="en" href="https://www.unionplace.co.kr/en/products/codesense.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.unionplace.co.kr/products/codesense.html">
+
+  <!-- TODO(placeholder): 파비콘 파일(assets/images/favicon.png 등) 준비되면 추가 -->
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/product.css">
+  <script src="../js/common.js" defer></script>
+</head>
+<body data-section="products">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ===== HEADER START: 모든 페이지 공통 (수정 시 전체 페이지에 동일하게 반영) ===== -->
+  <header id="header" class="site-header">
+    <div class="container container--full site-header__inner">
+      <a class="site-header__logo" href="../">
+        <img src="../assets/images/unionplace-logo.png" alt="UNIONPLACE 홈" width="512" height="232">
+      </a>
+
+      <button class="site-header__toggle" type="button"
+              aria-expanded="false" aria-controls="site-nav"
+              aria-label="메뉴 열기" data-close-label="메뉴 닫기">
+        <span class="site-header__toggle-bar"></span>
+        <span class="site-header__toggle-bar"></span>
+        <span class="site-header__toggle-bar"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="./" data-section="products">Products</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="./codesense.html">CodeSense</a></li>
+              <li><a class="site-nav__sublink" href="./omnisense.html">OmniSense</a></li>
+              <li><a class="site-nav__sublink" href="./datapro.html">DataPro</a></li>
+              <li><a class="site-nav__sublink" href="./docpro.html">DocPro</a></li>
+              <li><a class="site-nav__sublink" href="./multisense.html">MultiSense</a></li>
+              <li><a class="site-nav__sublink" href="./whitesense.html">WhiteSense</a></li>
+              <li><a class="site-nav__sublink" href="./cmp.html">CMP</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../business.html" data-section="business">Business</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="../business.html#ai-solutions">AI Solutions</a></li>
+              <li><a class="site-nav__sublink" href="../business.html#si-sm">SI&amp;SM</a></li>
+              <li><a class="site-nav__sublink" href="../business.html#rnd">R&amp;D</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../aboutus.html" data-section="aboutus">About Us</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="../aboutus.html#overview">개요</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#history">연혁</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#awards">인증 및 수상</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#patents">특허</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#clients">고객사 및 협력사</a></li>
+              <li><a class="site-nav__sublink" href="../aboutus.html#contact">CONTACT</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../esg.html" data-section="esg">ESG</a>
+            <ul class="site-nav__sub">
+              <li><a class="site-nav__sublink" href="../esg.html#ceo-message">CEO 인사말</a></li>
+              <li><a class="site-nav__sublink" href="../esg.html#vision">비전 및 목표</a></li>
+              <li><a class="site-nav__sublink" href="../esg.html#ethics">윤리규범/정책</a></li>
+              <li><a class="site-nav__sublink" href="../esg.html#report">제보하기</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="site-nav__actions">
+          <div class="lang-switch" role="group" aria-label="언어 선택">
+            <!-- 현재 페이지와 같은 파일명의 국문/영문 페이지로 연결. 현재 언어에 aria-current="true" -->
+            <a class="lang-switch__link" href="./codesense.html" lang="ko" aria-current="true">KR</a>
+            <span class="lang-switch__divider" aria-hidden="true"></span>
+            <a class="lang-switch__link" href="../en/products/codesense.html" lang="en">EN</a>
+          </div>
+          <a class="btn btn--primary btn--sm" href="../aboutus.html#contact">Contact Us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== HEADER END ===== -->
+
+  <!-- ======================= 본문 ======================= -->
+  <main id="main">
+    <!-- 상단 배너 -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="page-hero__eyebrow">Products</p>
+        <h1 id="page-title" class="page-hero__title">UNION CodeSense</h1>
+        <p class="page-hero__desc">AI Coding Assistant for Enterprise Closed Networks</p>
+      </div>
+    </section>
+
+    <!-- 제품 탭 -->
+    <nav class="product-tabs" aria-label="제품 목록">
+      <div class="container">
+        <ul class="product-tabs__list">
+          <li><a class="product-tabs__link" href="./codesense.html" aria-current="page">CodeSense</a></li>
+          <li><a class="product-tabs__link" href="./omnisense.html">OmniSense</a></li>
+          <li><a class="product-tabs__link" href="./datapro.html">DataPro</a></li>
+          <li><a class="product-tabs__link" href="./docpro.html">DocPro</a></li>
+          <li><a class="product-tabs__link" href="./multisense.html">MultiSense</a></li>
+          <li><a class="product-tabs__link" href="./whitesense.html">WhiteSense</a></li>
+          <li><a class="product-tabs__link" href="./cmp.html">CMP</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 제품 소개 -->
+    <section class="product-section" aria-labelledby="intro-title">
+      <div class="container product-intro">
+        <div>
+          <p class="product-intro__brand">UNION CodeSense</p>
+          <h2 id="intro-title" class="product-intro__title">기업 폐쇄망에서 안전하게 운영하는<br>AI 코드 어시스턴트</h2>
+        </div>
+        <p class="product-intro__desc">UNION CodeSense는 자체 개발한 sLLM과 RAG를 기반으로, 기업 내부망에 구축해 사용할 수 있는 AI 코드 어시스턴트입니다. 소스코드와 개발 지식을 회사 밖으로 내보내지 않고, 개발자는 편집기 플러그인을 통해 코드 개발을 지원받으며, 관리자는 전용 관리 시스템에서 여러 개발자의 이용 환경을 관리할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 주요 특징 -->
+    <section class="product-section" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Key Features</p>
+          <h2 id="features-title" class="section-head__title">CodeSense 주요 특징</h2>
+        </div>
+        <ul class="feature-grid feature-grid--3">
+          <li class="feature-card">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="3"/><path d="M5 15h38"/><path d="M19 22l-5 5.500 5 5.500M29 22l5 5.500-5 5.500"/></svg>
+            <div>
+              <h3 class="feature-card__title">IDE 플러그인 기반 코드 지원</h3>
+              <p class="feature-card__desc">개발자의 작업 흐름 안에서 코드 작성과 이해를 돕는 AI 코드 지원 기능을 제공합니다.</p>
+            </div>
+          </li>
+          <li class="feature-card">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V12l14-6v36M22 42V18l18 6v18M4 42h40"/><path d="M13 17h4M13 24h4M13 31h4M28 29h6M28 36h6"/></svg>
+            <div>
+              <h3 class="feature-card__title">기업 맞춤형 코딩 지원</h3>
+              <p class="feature-card__desc">자체 개발한 sLLM과 RAG를 활용해 기업의 개발 환경과 요구사항에 맞는 코드 작성을 지원합니다.</p>
+            </div>
+          </li>
+          <li class="feature-card">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="15" r="7"/><path d="M4 40c0-8 5.500-13 13-13 4 0 7.500 1.500 9.500 4"/><circle cx="35" cy="34" r="5"/><path d="M35 24v3M35 41v3M25 34h3M42 34h3M28 27l2 2M40 39l2 2M28 41l2-2M40 29l2-2"/></svg>
+            <div>
+              <h3 class="feature-card__title">개발자 관리 시스템</h3>
+              <p class="feature-card__desc">여러 개발자가 함께 사용할 수 있도록 계정, 권한 등을 통합 관리하는 관리 시스템을 제공합니다.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 서비스 아키텍처 -->
+    <section class="product-section" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Service Architecture</p>
+          <h2 id="arch-title" class="section-head__title">CodeSense 서비스 아키텍처</h2>
+          <p class="section-head__desc">CodeSense는 기업 내부망에서 개발자 IDE와 관리자 웹 대시보드, AI Agent 서버, sLLM 및 RAG 기반 벡터 DB가 연동되어 운영되는 구조입니다. 외부 LLM은 보안 정책에 따라 허용된 환경에서 선택적으로 연계할 수 있습니다.</p>
+        </div>
+
+        <figure class="arch-figure" aria-label="CodeSense 서비스 아키텍처 구성도">
+          <!-- CodeSense 서비스 아키텍처 도식 : 글자는 diagram-label, cs-note 안에서 수정 -->
+          <svg class="diagram-defs" width="0" height="0" aria-hidden="true">
+            <defs>
+              <linearGradient id="csLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfdae3"/></linearGradient>
+              <linearGradient id="csNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f557a"/><stop offset="1" stop-color="#0b3142"/></linearGradient>
+              <linearGradient id="csSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3d0da"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#bccad5"/></linearGradient>
+              <symbol id="csSwap" viewBox="0 0 56 32"><path d="M4 10h44M40 3l8 7-8 7M52 23H8M16 16l-8 7 8 7" fill="none" stroke="#0b3142" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            </defs>
+          </svg>
+
+          <div class="cs-arch">
+            <!-- 기업 내부 네트워크 -->
+            <div class="cs-network">
+              <p class="diagram-badge">기업 내부 네트워크</p>
+              <div class="cs-network__grid">
+                <!-- 사용자 (개발자 / 관리자) -->
+                <div class="cs-clients">
+                  <div class="diagram-node">
+                    <svg class="diagram-art" viewBox="0 0 180 130" aria-hidden="true">
+                      <rect x="28" y="10" width="124" height="86" rx="8" fill="url(#csLight)" stroke="#aebfcb"/>
+                      <rect x="35" y="17" width="110" height="72" rx="4" fill="url(#csNavy)"/>
+                      <circle cx="43" cy="25" r="2.500" fill="#f3d98b"/><circle cx="51" cy="25" r="2.500" fill="#f3d98b"/><circle cx="59" cy="25" r="2.500" fill="#bcd6e5"/>
+                      <path d="M43 38h7M43 48h7M43 58h7M43 68h7M43 78h7" stroke="#3c6f90" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M58 38h30M66 48h44M66 58h34M58 68h54M66 78h28" stroke="#a9d8ef" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M12 100h156l-12 18H24z" fill="url(#csLight)" stroke="#aebfcb"/><rect x="72" y="103" width="36" height="5" rx="2.500" fill="#b9cad6"/>
+                    </svg>
+                    <p class="diagram-label"><strong>Client (개발자)</strong><span>개발자 IDE</span></p>
+                  </div>
+                  <div class="diagram-node">
+                    <svg class="diagram-art" viewBox="0 0 180 130" aria-hidden="true">
+                      <rect x="14" y="8" width="136" height="90" rx="8" fill="url(#csLight)" stroke="#aebfcb"/>
+                      <rect x="21" y="15" width="122" height="76" rx="4" fill="#f3f8fa" stroke="#c3d5e0"/>
+                      <path d="M21 19a4 4 0 0 1 4-4h20v76H25a4 4 0 0 1-4-4z" fill="#d9e6ee"/>
+                      <path d="M28 28h10M28 40h10M28 52h10M28 64h10" stroke="#1f557a" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M56 28h40" stroke="#7d9db3" stroke-width="4" stroke-linecap="round"/>
+                      <g fill="url(#csNavy)"><rect x="56" y="58" width="10" height="24" rx="2"/><rect x="70" y="48" width="10" height="34" rx="2"/><rect x="84" y="64" width="10" height="18" rx="2"/></g>
+                      <circle cx="120" cy="46" r="13" fill="none" stroke="#d9e6ee" stroke-width="8"/>
+                      <circle cx="120" cy="46" r="13" fill="none" stroke="#1f557a" stroke-width="8" stroke-dasharray="56 82" transform="rotate(-90 120 46)"/>
+                      <path d="M74 98h20l4 14H70z" fill="#c4d1db"/><rect x="58" y="110" width="52" height="7" rx="3.500" fill="url(#csLight)" stroke="#b4c4d0"/>
+                      <g transform="translate(146 98) scale(.62) translate(-90 -70)">
+                        <path d="M86 44h8l2 6.500 5.500 2.300 6-3.200 5.600 5.600-3.200 6 2.300 5.500 6.500 2v8l-6.500 2-2.300 5.500 3.200 6-5.600 5.600-6-3.200-5.500 2.300-2 6.500h-8l-2-6.500-5.500-2.300-6 3.200-5.600-5.600 3.200-6-2.300-5.500-6.500-2v-8l6.500-2 2.300-5.500-3.200-6 5.600-5.600 6 3.200 5.500-2.300z" fill="url(#csNavy)" stroke="#fff" stroke-width="3"/>
+                        <circle cx="90" cy="70" r="10" fill="#fff"/>
+                      </g>
+                    </svg>
+                    <p class="diagram-label"><strong>Client (관리자)</strong><span>웹 대시보드</span></p>
+                  </div>
+                </div>
+
+                <!-- 사용자 ↔ AI Agent (보안 연결) -->
+                <div class="cs-link cs-link--secure" aria-hidden="true">
+                  <svg class="cs-shield" viewBox="0 0 48 56">
+                    <path d="M24 3l19 7v16c0 13-8.500 21.500-19 26C13.500 47.500 5 39 5 26V10z" fill="url(#csNavy)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+                    <rect x="15" y="25" width="18" height="14" rx="3" fill="#fff"/><path d="M18.500 25v-4a5.500 5.500 0 0 1 11 0v4" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="32" r="2.300" fill="#0b3142"/>
+                  </svg>
+                  <svg class="diagram-swap"><use href="#csSwap"/></svg>
+                </div>
+
+                <!-- AI Agent -->
+                <div class="diagram-node cs-agent">
+                  <svg class="diagram-art" viewBox="0 0 180 130" aria-hidden="true">
+                    <rect x="10" y="20" width="130" height="86" rx="8" fill="url(#csLight)" stroke="#aebfcb"/>
+                    <rect x="17" y="27" width="116" height="72" rx="4" fill="url(#csNavy)"/>
+                    <path d="M26 42h24M32 52h34M32 62h26M26 72h38M32 82h28" stroke="#a9d8ef" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="88" y="38" width="38" height="52" rx="4" fill="#2c6a92"/><circle cx="100" cy="50" r="6" fill="#a9d8ef"/>
+                    <path d="M96 66h24M96 74h24M96 82h16" stroke="#a9d8ef" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M64 106h22l4 12H60z" fill="#c4d1db"/><rect x="48" y="116" width="54" height="7" rx="3.500" fill="url(#csLight)" stroke="#b4c4d0"/>
+                    <path d="M122 4h44a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-26l-10 9v-9h-8a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8z" fill="#0b3142" stroke="#fff" stroke-width="3"/>
+                    <g fill="#fff"><circle cx="134" cy="23" r="3.500"/><circle cx="144" cy="23" r="3.500"/><circle cx="154" cy="23" r="3.500"/></g>
+                  </svg>
+                  <p class="diagram-label"><strong>AI Agent</strong><span>바이브코딩 AI Agent 서버</span></p>
+                </div>
+
+                <!-- AI Agent ↔ sLLM -->
+                <svg class="diagram-swap cs-link--llm" aria-hidden="true"><use href="#csSwap"/></svg>
+
+                <!-- sLLM -->
+                <div class="diagram-node cs-sllm">
+                  <svg class="diagram-art" viewBox="0 0 180 140" aria-hidden="true">
+                    <path d="M68 8v18M83 8v18M98 8v18M113 8v18M68 114v18M83 114v18M98 114v18M113 114v18M28 48h18M28 63h18M28 78h18M28 93h18M134 48h18M134 63h18M134 78h18M134 93h18" stroke="#1b4a68" stroke-width="7" stroke-linecap="round"/>
+                    <rect x="42" y="22" width="96" height="96" rx="15" fill="url(#csLight)" stroke="#aebfcb"/><rect x="52" y="32" width="76" height="76" rx="9" fill="none" stroke="#b9c9d5"/>
+                    <path d="M90 46l22 24-22 24-22-24z" fill="none" stroke="#1f557a" stroke-width="5" stroke-linejoin="round"/>
+                    <g fill="#fff" stroke="#0b3142" stroke-width="5"><circle cx="90" cy="46" r="8"/><circle cx="112" cy="70" r="8"/><circle cx="90" cy="94" r="8"/><circle cx="68" cy="70" r="8"/></g>
+                  </svg>
+                  <p class="diagram-label"><strong>sLLM</strong><span>자체 개발 언어모델</span></p>
+                </div>
+
+                <!-- AI Agent ↕ 벡터 DB -->
+                <svg class="diagram-swap cs-link--db" aria-hidden="true"><use href="#csSwap"/></svg>
+
+                <!-- 벡터 DB (RAG) -->
+                <div class="diagram-node cs-vector">
+                  <svg class="diagram-art" viewBox="0 0 180 120" aria-hidden="true">
+                    <path d="M38 24v74c0 9 21 16 46 16s46-7 46-16V24z" fill="url(#csSide)" stroke="#aebfcb"/><path d="M38 44c0 9 21 16 46 16s46-7 46-16v8c0 9-21 16-46 16s-46-7-46-16zM38 72c0 9 21 16 46 16s46-7 46-16v8c0 9-21 16-46 16s-46-7-46-16z" fill="#0b3142"/><ellipse cx="84" cy="24" rx="46" ry="16" fill="url(#csLight)" stroke="#aebfcb"/>
+                    <path d="M116 84l30-22M116 84l32 20M146 62l2 42" stroke="#fff" stroke-width="9"/><path d="M116 84l30-22M116 84l32 20M146 62l2 42" stroke="#1f557a" stroke-width="4"/><g fill="#6fc3ea" stroke="#fff" stroke-width="3"><circle cx="116" cy="84" r="10"/><circle cx="146" cy="62" r="10"/><circle cx="148" cy="104" r="10"/></g>
+                  </svg>
+                  <p class="diagram-label"><strong>벡터 DB</strong><span>RAG · 사내 지식 검색</span></p>
+                </div>
+
+                <p class="cs-note cs-note--sllm">※ sLLM 파운데이션 모델은 고객사가 원하는 오픈소스 모델로 교체할 수 있습니다.</p>
+              </div>
+            </div>
+
+            <!-- 외부 LLM (선택 연동) -->
+            <div class="cs-external">
+              <p class="cs-external__link">선택 연동</p>
+              <div class="diagram-node">
+                <svg class="diagram-art" viewBox="0 0 180 140" aria-hidden="true">
+                  <path d="M61.600 81.400h71.400a20.400 20.400 0 0 0 3.400-40.460A34 34 0 0 0 70.100 37.200a22.100 22.100 0 0 0-8.500 44.200z" fill="url(#csLight)" stroke="#aebfcb" stroke-width="2"/>
+                  <path d="M98 36l14 16-14 16-14-16z" fill="none" stroke="#1f557a" stroke-width="3.500" stroke-linejoin="round"/>
+                  <g fill="#fff" stroke="#0b3142" stroke-width="3.500"><circle cx="98" cy="36" r="5"/><circle cx="112" cy="52" r="5"/><circle cx="98" cy="68" r="5"/><circle cx="84" cy="52" r="5"/></g>
+                  <rect x="122" y="62" width="50" height="26" rx="6" fill="#0b3142" stroke="#fff" stroke-width="3"/>
+                  <text x="147" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">LLM</text>
+                  <g fill="url(#csNavy)"><rect x="12" y="92" width="30" height="12" rx="2"/><rect x="45" y="92" width="30" height="12" rx="2"/><rect x="12" y="107" width="14" height="12" rx="2"/><rect x="29" y="107" width="30" height="12" rx="2"/><rect x="62" y="107" width="13" height="12" rx="2"/><rect x="12" y="122" width="30" height="12" rx="2"/><rect x="45" y="122" width="30" height="12" rx="2"/></g>
+                  <path d="M82 92l18 6v14c0 12-8 19-18 23-10-4-18-11-18-23V98z" fill="url(#csNavy)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M74 112l6 6 10-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p class="diagram-label"><strong>외부 LLM</strong><span>방화벽 경유 연계</span></p>
+              </div>
+              <p class="cs-note">※ 외부 연결이 허용된 환경에서 사용합니다.</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 플러그인 기반 클라이언트 -->
+    <section class="product-section" aria-labelledby="plugin-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Plugin-Based Client Software</p>
+          <h2 id="plugin-title" class="section-head__title">IDE 플러그인 기반 클라이언트</h2>
+          <p class="section-head__desc">CodeSense는 Visual Studio Code, IntelliJ IDEA, Eclipse IDE에서 플러그인 형태로 제공되어 기존 개발 환경에서 그대로 사용할 수 있습니다. 개발자의 코드 작성과 이해를 돕고, 비개발자도 자연어 요청을 통해 기획·요구사항 정리·개발·테스트에 활용할 수 있습니다.</p>
+        </div>
+
+        <!-- IDE 화면 → 연결 띠 → 설명 상자 2개 (연결 띠는 1024px 이상에서만 표시) -->
+        <div class="cs-plugin">
+          <img class="cs-plugin__shot" src="../assets/images/products/codesense/ide-screen.webp" alt="IDE 편집기 오른쪽에 CodeSense 플러그인 창이 열린 실제 사용 화면" width="876" height="508" loading="lazy">
+          <img class="cs-plugin__connector" src="../assets/images/products/codesense/plugin-connector.webp" alt="" width="182" height="922" loading="lazy">
+
+          <div class="cs-plugin__boxes">
+            <div class="cs-plugin__box">
+              <h3 class="cs-plugin__title"><img src="../assets/images/products/codesense/icon-plugin.webp" alt="" width="120" height="120">IDE 전용 플러그인 S/W</h3>
+              <ul class="cs-plugin__tiles">
+                <li class="cs-tile cs-tile--ide"><img src="../assets/images/products/codesense/ide-vscode.webp" alt="" width="240" height="237" loading="lazy"><span>VS Code</span></li>
+                <li class="cs-tile cs-tile--ide"><img src="../assets/images/products/codesense/ide-intellij.webp" alt="" width="240" height="231" loading="lazy"><span>IntelliJ IDEA</span></li>
+                <li class="cs-tile cs-tile--ide"><img src="../assets/images/products/codesense/ide-eclipse.webp" alt="" width="240" height="231" loading="lazy"><span>Eclipse IDE</span></li>
+              </ul>
+              <p class="cs-plugin__desc">개발 환경에 <strong>플러그인 형태로</strong> 설치 후 사용</p>
+            </div>
+
+            <div class="cs-plugin__box">
+              <h3 class="cs-plugin__title"><img src="../assets/images/products/codesense/icon-nondeveloper.webp" alt="" width="120" height="120">비개발자도 쉽게 활용</h3>
+              <ol class="cs-plugin__tiles cs-plugin__tiles--steps">
+                <li class="cs-tile"><span class="cs-tile__frame"><img src="../assets/images/products/codesense/step-plan.webp" alt="" width="102" height="122" loading="lazy"></span><span>기획</span></li>
+                <li class="cs-tile"><span class="cs-tile__frame"><img src="../assets/images/products/codesense/step-requirements.webp" alt="" width="112" height="116" loading="lazy"></span><span>요구사항 정의</span></li>
+                <li class="cs-tile"><span class="cs-tile__frame"><img src="../assets/images/products/codesense/step-develop.webp" alt="" width="104" height="104" loading="lazy"></span><span>개발</span></li>
+                <li class="cs-tile"><span class="cs-tile__frame"><img src="../assets/images/products/codesense/step-test.webp" alt="" width="88" height="120" loading="lazy"></span><span>테스트</span></li>
+              </ol>
+              <p class="cs-plugin__desc">자연어로 AI와 소통하며 <strong>개발 전 과정에 활용</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 사용 흐름 -->
+    <section class="product-section" aria-labelledby="workflow-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">User Workflow</p>
+          <h2 id="workflow-title" class="section-head__title">CodeSense 사용 흐름</h2>
+          <p class="section-head__desc">개발자가 IDE에서 원하는 변경 사항을 자연어로 설명하면, CodeSense가 요청에 맞는 코드를 제안합니다. 개발자는 제안 내용을 검토해 프로젝트에 반영하고, 필요하면 요청을 보완해 결과를 반복 개선할 수 있습니다.</p>
+        </div>
+
+        <ol class="pipeline pipeline--4">
+          <li class="pipeline-step">
+            <img class="cs-shot" src="../assets/images/products/codesense/workflow-1.webp" alt="IDE 편집기 아래에 CodeSense 요청 창이 열린 화면" width="240" height="219" loading="lazy">
+            <p class="pipeline-step__num">STEP 01</p>
+            <h3 class="pipeline-step__title">IDE 내 CodeSense 실행</h3>
+            <p class="pipeline-step__desc">사용 중인 IDE에서<br>CodeSense 플러그인을 엽니다.</p>
+          </li>
+          <li class="pipeline-step">
+            <img class="cs-shot" src="../assets/images/products/codesense/workflow-2.webp" alt="CodeSense 창에 “결제 승인 함수에 예외처리를 추가하고 테스트 코드를 작성해줘”라고 입력한 화면" width="253" height="215" loading="lazy">
+            <p class="pipeline-step__num">STEP 02</p>
+            <h3 class="pipeline-step__title">자연어로 개발 요청</h3>
+            <p class="pipeline-step__desc">원하는 변경 사항을<br>평소 말하듯 요청합니다.</p>
+          </li>
+          <li class="pipeline-step">
+            <img class="cs-shot" src="../assets/images/products/codesense/workflow-3.webp" alt="CodeSense가 제안한 코드 변경 내용을 삭제·추가 줄로 보여주는 화면" width="248" height="225" loading="lazy">
+            <p class="pipeline-step__num">STEP 03</p>
+            <h3 class="pipeline-step__title">AI 제안 확인</h3>
+            <p class="pipeline-step__desc">요청에 맞게 제안된 코드를<br>변경 전후로 비교합니다.</p>
+          </li>
+          <li class="pipeline-step">
+            <img class="cs-shot" src="../assets/images/products/codesense/workflow-4.webp" alt="변경된 파일 2개와 변경 후 코드, 취소·적용 버튼이 있는 화면" width="243" height="227" loading="lazy">
+            <p class="pipeline-step__num">STEP 04</p>
+            <h3 class="pipeline-step__title">검토 후 적용</h3>
+            <p class="pipeline-step__desc">검토한 변경 사항을<br>프로젝트에 반영합니다.</p>
+          </li>
+        </ol>
+
+        <!-- STEP 02~04 반복 표시 (1024px 이상: STEP 04 → STEP 02로 돌아가는 연결선) -->
+        <p class="cs-loop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.300-5.700"/><path d="M20 4v5h-5"/></svg>반복적으로 요청을 보완하여 개선</span></p>
+      </div>
+    </section>
+
+    <!-- UniSense 관리자 시스템 -->
+    <section class="product-section" aria-labelledby="unisense-title">
+      <div class="container">
+        <div class="product-intro">
+          <div>
+            <p class="product-intro__brand">UNION UniSense</p>
+            <h2 id="unisense-title" class="product-intro__title">관리자를 위한 통합 운영 환경<br>UniSense 관리자 시스템</h2>
+          </div>
+          <p class="product-intro__desc">UniSense는 CodeSense의 사용자와 운영 환경을 관리하고, AI 활용 현황을 확인할 수 있는 관리자 시스템입니다. 관리자는 사용자와 부서별 구성원을 관리하고 모델 정책을 설정할 수 있으며, 프로젝트 지식과 코드 리뷰 대상 저장소를 관리하여 기업의 개발 환경에 맞게 운영할 수 있습니다.</p>
+        </div>
+
+        <!-- 관리자 기능 : 화면 이미지 + 기능 설명 (데스크톱에서 좌우 번갈아 배치) -->
+        <div class="cs-admin">
+          <article class="cs-admin__row" aria-labelledby="admin-usage">
+            <img class="cs-admin__shot" src="../assets/images/products/codesense/unisense-usage.webp" alt="UniSense 사용 현황 화면: 라이선스 사용자 수, IDE별 플러그인 버전, 누적 토큰, 사용자별 현황" width="952" height="601" loading="lazy">
+            <div class="cs-admin__body">
+              <h3 id="admin-usage" class="cs-admin__title">사용 현황</h3>
+              <dl class="cs-admin__items">
+                <div><dt>접속 상태</dt><dd>사용자별 접속·최근 사용·휴면 상태를 한눈에 확인해 관리가 필요한 계정을 빠르게 파악할 수 있습니다.</dd></div>
+                <div><dt>플러그인 버전</dt><dd>개발 도구별 플러그인 버전을 확인해 업데이트가 필요한 사용자를 쉽게 찾을 수 있습니다.</dd></div>
+                <div><dt>토큰 관리</dt><dd>기간·부서별 누적 토큰 사용량을 비교해 AI 활용 현황을 파악하고 운영 계획에 반영할 수 있습니다.</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="cs-admin__row" aria-labelledby="admin-members">
+            <img class="cs-admin__shot" src="../assets/images/products/codesense/unisense-members.webp" alt="UniSense 구성원 화면: 부서 트리와 구성원별 부서, 역할, 상태 목록" width="698" height="454" loading="lazy">
+            <div class="cs-admin__body">
+              <h3 id="admin-members" class="cs-admin__title">부서별 구성원 관리</h3>
+              <dl class="cs-admin__items">
+                <div><dt>부서별 분류</dt><dd>부서별 구성원 분류 기능으로 조직별 사용자 현황을 한눈에 파악하고 관리할 수 있습니다.</dd></div>
+                <div><dt>계정 검색</dt><dd>이메일·이름·아이디 검색 기능으로 필요한 계정을 빠르게 찾고 구성원 변경 요청에 신속하게 대응할 수 있습니다.</dd></div>
+                <div><dt>역할과 상태</dt><dd>관리자·사용자 역할과 계정 활성 상태를 함께 표시해 권한 확인과 계정 관리를 수월하게 합니다.</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="cs-admin__row" aria-labelledby="admin-policy">
+            <img class="cs-admin__shot" src="../assets/images/products/codesense/unisense-model-policy.webp" alt="UniSense 플러그인 모델 정책 화면: 모델 탭 표시 설정과 플러그인 기본값(모델, 컨텍스트 창 크기, 응답 언어 등)" width="853" height="431" loading="lazy">
+            <div class="cs-admin__body">
+              <h3 id="admin-policy" class="cs-admin__title">플러그인 모델 정책</h3>
+              <dl class="cs-admin__items">
+                <div><dt>기본 모델 설정</dt><dd>전체 인원 또는 사용자별로 적용할 모델과 응답 언어를 관리자가 지정해 조직에 맞는 사용 환경을 제공할 수 있습니다.</dd></div>
+                <div><dt>모델 탭 표시</dt><dd>모델 선택 탭의 표시 여부를 설정해 사용자가 모델을 선택할 수 있는 범위를 조직 정책에 맞게 관리할 수 있습니다.</dd></div>
+                <div><dt>사용자별 정책 적용</dt><dd>관리자가 지정한 모델 설정을 사용자별로 적용해 구성원별 사용 환경을 체계적으로 관리할 수 있습니다.</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="cs-admin__row" aria-labelledby="admin-knowledge">
+            <img class="cs-admin__shot" src="../assets/images/products/codesense/unisense-knowledge.webp" alt="UniSense 지식 프로젝트 화면: 공유 지식별 검색·인용 횟수와 유형별 지식 목록" width="766" height="487" loading="lazy">
+            <div class="cs-admin__body">
+              <h3 id="admin-knowledge" class="cs-admin__title">사내 코딩 규칙 및 가이드 문서</h3>
+              <dl class="cs-admin__items">
+                <div><dt>검색용 지식 등록</dt><dd>프로젝트 지식에 대한 RAG 임베딩과 검색 인덱스를 만들어 AI 에이전트가 내부 자료를 찾아 참고할 수 있도록 합니다.</dd></div>
+                <div><dt>유형별 조회</dt><dd>프레임워크·위키·저장소 브랜치·프로젝트별로 등록된 자료를 조회해 필요한 지식을 빠르게 찾고 관리할 수 있습니다.</dd></div>
+                <div><dt>활용도 확인</dt><dd>공유 지식의 검색 및 답변 인용 횟수를 확인해 실제로 활용되는 자료를 파악하고 지식 운영에 반영할 수 있습니다.</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="cs-admin__row" aria-labelledby="admin-repo">
+            <img class="cs-admin__shot" src="../assets/images/products/codesense/unisense-repository.webp" alt="UniSense 대상 레포 화면: 지식 인벤토리 요약과 저장소별 추적 브랜치, 기본 브랜치, 자동 인덱싱·폐기 설정" width="996" height="547" loading="lazy">
+            <div class="cs-admin__body">
+              <h3 id="admin-repo" class="cs-admin__title">코드 리뷰 대상 저장소 관리</h3>
+              <dl class="cs-admin__items">
+                <div><dt>브랜치 관리</dt><dd>저장소별 추적 브랜치와 기본 브랜치를 확인해 코드 리뷰의 기준이 되는 브랜치를 명확히 관리할 수 있습니다.</dd></div>
+                <div><dt>지식 운영 현황</dt><dd>저장소에 등록된 활성 지식과 참고 지식을 구분해 코드 리뷰에 활용할 자료의 운영 상태를 파악할 수 있습니다.</dd></div>
+                <div><dt>자동 인덱싱·폐기</dt><dd>저장소별 자동 인덱싱·폐기 정책의 적용 상태를 확인해 지식 관리 기준이 제대로 반영되고 있는지 점검할 수 있습니다.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 구축 사례 -->
+    <section class="product-section" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">References</p>
+          <h2 id="cases-title" class="section-head__title">CodeSense 구축 사례</h2>
+          <p class="section-head__desc">UNION CodeSense는 금융권 고객의 보안 요구와 기존 시스템 구조에 맞춰 실제 업무 환경에 구축되어 왔습니다. 개발 업무 지원과 사내 지식 활용 등 고객별 요구에 맞는 기능을 구현하고, 지속적인 운영을 위한 연계 방식과 관리 체계를 마련했습니다.</p>
+        </div>
+
+        <ul class="cs-cases">
+          <li class="cs-case">
+            <img class="cs-case__logo" src="../assets/images/clients/yuanta-securities.webp" alt="유안타증권" width="285" height="170" loading="lazy">
+            <p class="cs-case__desc">UNION CodeSense 구독<br>(1차, 2차)</p>
+          </li>
+          <li class="cs-case">
+            <img class="cs-case__logo" src="../assets/images/clients/samsung-card.webp" alt="삼성카드" width="365" height="185" loading="lazy">
+            <p class="cs-case__desc">UNION CodeSense 기반<br>개발 자동화 품질 검증</p>
+          </li>
+          <li class="cs-case">
+            <img class="cs-case__logo" src="../assets/images/clients/samsung-fire.webp" alt="삼성화재" width="172" height="60" loading="lazy">
+            <p class="cs-case__desc">UNION CodeSense의<br>코드 어시스턴트 기능 검증</p>
+          </li>
+          <li class="cs-case">
+            <img class="cs-case__logo" src="../assets/images/clients/busan-bank.webp" alt="BNK 부산은행" width="232" height="163" loading="lazy">
+            <p class="cs-case__desc">UNION CodeSense 기반<br>모바일뱅킹 외국인 모드 구축</p>
+          </li>
+        </ul>
+
+        <!-- 제품소개서 다운로드 -->
+        <div class="cs-download">
+          <img class="cs-download__cover" src="../assets/images/products/codesense/codesense-catalog-cover.webp" alt="UNION CodeSense 제품소개서 표지" width="352" height="282" loading="lazy">
+          <div class="cs-download__text">
+            <h3 class="cs-download__title">UNION CodeSense 제품소개서</h3>
+            <p class="cs-download__desc">제품의 특장점과 주요 기능이 궁금하신가요?<br>제품소개서를 무료로 다운로드하세요.</p>
+          </div>
+          <!-- TODO(placeholder): 제품소개서 수정본이 나오면 assets/docs/codesense-catalog.pdf로 추가 (그 전까지 이 링크는 404) -->
+          <a class="btn btn--outline cs-download__btn" href="../assets/docs/codesense-catalog.pdf" target="_blank" rel="noopener noreferrer">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            제품소개서 다운로드
+            <span class="sr-only">(PDF, 새 탭)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 도입 문의 -->
+    <section class="product-cta" aria-labelledby="cta-title">
+      <div class="container product-cta__inner">
+        <h2 id="cta-title" class="product-cta__title">유니온플레이스의 CodeSense를 통해<br>AI 기반 개발 생산성 향상을 경험하세요!</h2>
+        <a class="btn btn--primary btn--lg" href="mailto:union_contact@unionplace.co.kr">
+          데모·도입 상담 신청
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER START: 모든 페이지 공통 (수정 시 전체 페이지에 동일하게 반영) ===== -->
+  <footer id="footer" class="site-footer">
+    <div class="container container--full site-footer__inner">
+      <div class="site-footer__company">
+        <a class="site-footer__logo" href="../">
+          <img src="../assets/images/unionplace-logo-dark.png" alt="UNIONPLACE 홈" width="512" height="232">
+        </a>
+
+        <address class="site-footer__info">
+          <p class="site-footer__company-name">(주)유니온플레이스</p>
+          <!-- TODO(placeholder): 대표이사명, 사업자등록번호 실제 값으로 교체 -->
+          <p class="site-footer__info-row">
+            <span>대표이사 OOO</span>
+            <span>사업자등록번호 000-00-00000</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>서울특별시 구로구 디지털로33길 11, 1302·1303호 (구로동, 에이스테크노타워8차)</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>TEL <a href="tel:02-6959-8870">02-6959-8870</a></span>
+            <span>FAX 02-6959-8871</span>
+          </p>
+          <p class="site-footer__info-row">
+            <span>EMAIL <a href="mailto:union_contact@unionplace.co.kr">union_contact@unionplace.co.kr</a></span>
+          </p>
+        </address>
+      </div>
+
+      <nav class="site-footer__sitemap" aria-label="사이트맵">
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="./">Products</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="./codesense.html">CodeSense</a></li>
+            <li><a href="./omnisense.html">OmniSense</a></li>
+            <li><a href="./datapro.html">DataPro</a></li>
+            <li><a href="./docpro.html">DocPro</a></li>
+            <li><a href="./multisense.html">MultiSense</a></li>
+            <li><a href="./whitesense.html">WhiteSense</a></li>
+            <li><a href="./cmp.html">CMP</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="../business.html">Business</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="../business.html#ai-solutions">AI Solutions</a></li>
+            <li><a href="../business.html#si-sm">SI&amp;SM</a></li>
+            <li><a href="../business.html#rnd">R&amp;D</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="../aboutus.html">About Us</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="../aboutus.html#overview">개요</a></li>
+            <li><a href="../aboutus.html#history">연혁</a></li>
+            <li><a href="../aboutus.html#awards">인증 및 수상</a></li>
+            <li><a href="../aboutus.html#patents">특허</a></li>
+            <li><a href="../aboutus.html#clients">고객사 및 협력사</a></li>
+            <li><a href="../aboutus.html#contact">CONTACT</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title"><a href="../esg.html">ESG</a></h2>
+          <ul class="site-footer__menu">
+            <li><a href="../esg.html#ceo-message">CEO 인사말</a></li>
+            <li><a href="../esg.html#vision">비전 및 목표</a></li>
+            <li><a href="../esg.html#ethics">윤리규범/정책</a></li>
+            <li><a href="../esg.html#report">제보하기</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="container container--full site-footer__bottom-inner">
+        <p class="site-footer__copyright">&copy; 2026 UNIONPLACE Co., Ltd. All rights reserved.</p>
+
+        <ul class="social" aria-label="UNIONPLACE 공식 채널">
+          <li>
+            <a class="social__link" href="https://blog.naver.com/unionplace_ai" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 공식 네이버 블로그 (새 탭)">N</a>
+          </li>
+          <li>
+            <a class="social__link" href="https://velog.io/@unionplace" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 기술 블로그 Velog (새 탭)">V</a>
+          </li>
+          <li>
+            <a class="social__link" href="https://www.instagram.com/unionplace_official" target="_blank" rel="noopener noreferrer" aria-label="UNIONPLACE 공식 인스타그램 (새 탭)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== FOOTER END ===== -->
+</body>
+</html>

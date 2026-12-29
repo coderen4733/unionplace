@@ -122,8 +122,11 @@ unionplace/
 - 제품마다 상세 페이지를 따로 둡니다: `products/{제품명 소문자}.html` (예: `products/docpro.html` → 주소 `/products/docpro.html`, 영문은 `en/products/docpro.html`)
 - 현재 제품: CodeSense, OmniSense, DataPro, DocPro, MultiSense, WhiteSense, CMP
   - TTSPro, MLSense는 현재 제외 (추후 복구 가능)
-  - 작성 완료(국문): DataPro, DocPro, MultiSense, WhiteSense
+  - 작성 완료(국문): CodeSense, DataPro, DocPro, MultiSense, WhiteSense, CMP
+  - OmniSense는 다른 개발자가 작업 중이라 보류 (작업 요청이 있을 때까지 만들지 않음)
   - DataPro는 PPT 자료 기준으로 작성했으며, 주요 특징과 서비스 아키텍처 사이에 "RAG 데이터 처리 과정"(5단계) 섹션이 추가로 있습니다. (DataPro의 핵심 기능을 먼저 보여주고, 전체 RAG 구조는 그다음에 보여주는 순서)
+  - CMP는 PPT 자료와 기존 홈페이지 내용을 함께 사용했으며, 서비스 아키텍처와 하단 도입 문의 사이에 "서비스 제공 방식"(General / Custom Edition) 섹션이 추가로 있습니다. CMP 구성도는 이미지가 아닌 HTML 텍스트로 작성합니다. (모듈 이름이 검색엔진에 읽히도록)
+  - CodeSense는 기존 홈페이지 내용 기준이며, 서비스 아키텍처 뒤에 IDE 플러그인 → 사용 흐름(4단계) → UniSense 관리자 시스템 → 구축 사례·제품소개서 다운로드 섹션이 추가로 있습니다. IDE 플러그인·사용 흐름은 기존 홈페이지 이미지(IDE 화면, IDE 로고, 단계 아이콘, 사용 흐름 화면)를 그대로 잘라 쓰고, 테두리·글자는 HTML로 작성합니다. 이미지와 관리자 화면 캡처는 `assets/images/products/codesense/`, 고객사 로고는 `assets/images/clients/`에 WebP로 둡니다. (aboutus.html 고객사 섹션에서도 재사용) 제품소개서 PDF는 수정 완료 후 `assets/docs/codesense-catalog.pdf`로 업로드 예정입니다.
 - 제품 상세 페이지 구성: 상단 배너(`page-hero`) → 제품 탭(`product-tabs`, 전체 제품 목록) → 제품 소개 → 주요 특징 → 서비스 아키텍처 → 하단 도입 문의
 - 제품 탭, 푸터 사이트맵의 제품 목록은 위 제품 목록과 순서가 같아야 합니다. 제품을 추가·삭제하면 모든 페이지의 제품 탭과 푸터를 함께 수정합니다.
 - 하단 도입 문의 버튼은 `mailto:union_contact@unionplace.co.kr`로 연결합니다.

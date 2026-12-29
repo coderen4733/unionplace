@@ -73,6 +73,7 @@
   --color-diagram-tint: #d9e6ee;
   --color-diagram-bg: #f3f8fa;
   --color-diagram-border: #c3d5e0;
+  --color-diagram-teal: #2f8a8f; /* CodeSense 플러그인 연결 띠·반복 표시 */
   --diagram-shadow: drop-shadow(0 6px 8px rgba(11, 49, 66, 0.16));
 
   /* 푸터 (검은 배경) */

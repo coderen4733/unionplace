@@ -6,7 +6,7 @@
    3. 제품 소개 (product-intro)
    4. 주요 특징 카드 (feature-grid)
    5. 서비스 아키텍처 도식 공통 (diagram-*)
-   6. 제품별 도식: DocPro / MultiSense / WhiteSense / DataPro
+   6. 제품별 도식: DocPro / MultiSense / WhiteSense / DataPro / CMP / CodeSense
    7. 하단 도입 문의 (product-cta)
 
    ※ 도식은 화면이 넓어야 가로로 펼칠 수 있어, 도식에 한해
@@ -1393,6 +1393,1044 @@
 }
 
 /* =========================================================
+   6-5. CMP 도식
+   (1) 아키텍처: UNION CMP 기능 모듈 → API Gateway → 클라우드별 API I/F
+       모듈 배치 - 모바일: 1열 / 768px~: 2열 / 1024px~: 위 3개 + 아래 4개
+   (2) 서비스 제공 방식 (General / Custom Edition)
+   ========================================================= */
+.cmp-arch {
+  --cmp-gap: 10px;                                    /* API I/F 칸 사이 간격 */
+  --cmp-line: 2px solid var(--color-diagram-navy);    /* 연결선 */
+  --cmp-bar-inset: calc((100% - var(--cmp-gap)) / 4); /* 가로 연결선 시작 위치: 첫 칸 가운데 */
+  margin-top: 40px;
+}
+
+/* UNION CMP 플랫폼 (바깥 박스) */
+.cmp-platform {
+  overflow: hidden;
+  background: var(--color-diagram-bg);
+  border: 2px solid var(--color-diagram-navy);
+  border-radius: 16px;
+}
+
+.cmp-platform__title {
+  padding: 14px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: #fff;
+  background: var(--color-diagram-navy);
+}
+
+.cmp-modules {
+  display: grid;
+  gap: 12px;
+  margin: 16px; /* ul[class] 리셋이 padding을 0으로 덮어써서 margin 사용 */
+}
+
+/* 기능 모듈 */
+.cmp-group {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--color-diagram-border);
+  border-radius: 12px;
+}
+
+.cmp-group__title {
+  padding: 9px 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(100deg, var(--color-diagram-navy-light), var(--color-diagram-navy));
+  border-radius: 8px;
+}
+
+/* 세부 기능: 항목 수에 맞게 같은 너비로 나눔 */
+.cmp-group__items {
+  display: grid;
+  flex: 1 1 auto;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.cmp-group__items li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 6px 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+  word-break: keep-all;
+  color: var(--color-diagram-navy);
+  background: var(--color-diagram-bg);
+  border: 1px solid var(--color-diagram-border);
+  border-radius: 6px;
+}
+
+/* 그 밖의 기능이 더 있음을 나타내는 점 (읽기 프로그램은 읽지 않음) */
+.cmp-group::after {
+  content: "···";
+  content: "···" / "";
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-align: center;
+  color: var(--color-diagram-navy-light);
+}
+
+/* API Gateway (플랫폼 아래, 세로 연결선) */
+.cmp-gateway {
+  position: relative;
+  margin-top: 24px;
+  padding: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  background: var(--color-diagram-navy-light);
+  border-radius: 10px;
+}
+
+.cmp-gateway::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  height: 24px;
+  border-left: var(--cmp-line);
+  transform: translateX(-1px);
+}
+
+/* 클라우드별 API I/F (나뭇가지 모양 연결선) */
+.cmp-apis {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cmp-gap);
+  margin-top: 24px;
+}
+
+/* Gateway에서 내려오는 선 */
+.cmp-apis::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  height: 12px;
+  border-left: var(--cmp-line);
+  transform: translateX(-1px);
+}
+
+/* 가로 선: 첫 칸 가운데 ~ 마지막 칸 가운데 */
+.cmp-apis::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  right: var(--cmp-bar-inset);
+  left: var(--cmp-bar-inset);
+  border-top: var(--cmp-line);
+}
+
+.cmp-api {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 10px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  word-break: keep-all;
+  color: #fff;
+  background: linear-gradient(120deg, var(--color-diagram-navy-light), var(--color-diagram-navy));
+  border-radius: 10px;
+}
+
+/* 각 칸으로 내려가는 선 (모바일은 첫 줄 2칸만) */
+.cmp-api:nth-child(-n + 2)::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  height: 12px;
+  border-left: var(--cmp-line);
+  transform: translateX(-1px);
+}
+
+/* ---------- 서비스 제공 방식 ---------- */
+.edition-grid {
+  display: grid;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.edition-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg);
+  border: 1px solid var(--color-diagram-border);
+  border-radius: 16px;
+}
+
+.edition-card__head {
+  padding: 22px 20px;
+  color: #fff;
+  background: linear-gradient(120deg, var(--color-diagram-navy-light), var(--color-diagram-navy));
+}
+
+.edition-card__name {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.edition-card__tag {
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--color-diagram-tint);
+}
+
+.edition-card__body {
+  flex: 1 1 auto;
+  padding: 24px 20px;
+}
+
+.edition-card__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-diagram-navy);
+}
+
+.edition-card__list + .edition-card__label {
+  margin-top: 28px;
+}
+
+.edition-card__label span {
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-diagram-navy-light);
+  background: var(--color-diagram-tint);
+  border-radius: var(--radius-pill);
+}
+
+.edition-card__list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-sub);
+}
+
+.edition-card__list li + li {
+  margin-top: 6px;
+}
+
+.edition-card__list li::before {
+  content: "";
+  position: absolute;
+  top: 0.75em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--color-diagram-navy-light);
+  border-radius: 50%;
+}
+
+.edition-card__list strong {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* General Edition 주요 기능 */
+.edition-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.edition-chips li {
+  padding: 7px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-diagram-navy);
+  background: var(--color-diagram-bg);
+  border: 1px solid var(--color-diagram-border);
+  border-radius: var(--radius-pill);
+}
+
+.edition-chips .edition-chips__special {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  background: var(--color-diagram-navy);
+  border-color: var(--color-diagram-navy);
+}
+
+.edition-chips__special span {
+  padding: 1px 7px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+}
+
+/* Custom Edition 연계 항목 */
+.edition-links {
+  display: grid;
+  gap: 12px;
+}
+
+.edition-links > div {
+  padding: 16px;
+  background: var(--color-diagram-bg);
+  border-radius: 10px;
+}
+
+.edition-links dt {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-diagram-navy);
+}
+
+.edition-links dd {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-sub);
+}
+
+.edition-links dd + dd {
+  margin-top: 4px;
+}
+
+.edition-links b {
+  flex: 0 0 76px;
+  font-weight: 600;
+  color: var(--color-diagram-navy-light);
+}
+
+@media (min-width: 768px) {
+  .cmp-arch {
+    --cmp-gap: 14px;
+    --cmp-bar-inset: calc((100% - 3 * var(--cmp-gap)) / 8);
+  }
+
+  .cmp-modules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px;
+  }
+
+  .cmp-group:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cmp-apis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cmp-api {
+    font-size: 15px;
+  }
+
+  .cmp-api::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    height: 12px;
+    border-left: var(--cmp-line);
+    transform: translateX(-1px);
+  }
+
+  .edition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .edition-card__head {
+    padding: 26px 30px;
+  }
+
+  .edition-card__body {
+    padding: 28px 30px 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cmp-arch {
+    --cmp-gap: 16px;
+    margin-top: 56px;
+  }
+
+  .cmp-platform__title {
+    padding: 16px;
+    font-size: 20px;
+  }
+
+  /* 위 줄 3개(각 4칸), 아래 줄 4개(각 3칸) */
+  .cmp-modules {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px;
+  }
+
+  .cmp-group,
+  .cmp-group:last-child {
+    grid-column: span 3;
+  }
+
+  .cmp-group:nth-child(-n + 3) {
+    grid-column: span 4;
+  }
+
+  .cmp-group__items li {
+    min-height: 64px;
+  }
+
+  .cmp-gateway {
+    margin-top: 28px;
+    padding: 16px;
+    font-size: 18px;
+  }
+
+  .cmp-gateway::before {
+    top: -28px;
+    height: 28px;
+  }
+
+  .cmp-api {
+    min-height: 68px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================================
+   6-6. CodeSense
+   (1) 서비스 아키텍처: 기업 내부 네트워크(점선 박스) + 외부 LLM
+       모바일·태블릿: 위 → 아래 / 1200px~: 가로 도식
+   (2) IDE 플러그인 소개
+   (3) 사용 흐름 4단계 (DataPro의 pipeline을 재사용: pipeline--4)
+   (4) UniSense 관리자 기능 (화면 + 설명, 데스크톱에서 좌우 번갈아 배치)
+   (5) 구축 사례, 제품소개서 다운로드
+   ========================================================= */
+.cs-arch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+}
+
+/* 기업 내부 네트워크 (점선 박스) */
+.cs-network {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin-top: 22px; /* 위로 걸치는 배지 자리 */
+  padding: 50px 16px 22px;
+  background: var(--color-diagram-bg);
+  border: 2px dashed var(--color-diagram-navy);
+  border-radius: 26px;
+}
+
+.cs-network__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "clients clients"
+    "secure  secure"
+    "agent   agent"
+    "to-llm  to-db"
+    "sllm    db"
+    "note    note";
+  gap: 10px 14px;
+  align-items: center;
+  justify-items: center;
+}
+
+.cs-clients {
+  display: grid;
+  grid-area: clients;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.cs-link--secure {
+  position: relative;
+  display: flex;
+  grid-area: secure;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-agent {
+  grid-area: agent;
+  width: min(100%, 240px);
+}
+
+.cs-link--llm { grid-area: to-llm; }
+.cs-link--db { grid-area: to-db; }
+.cs-sllm { grid-area: sllm; width: 100%; }
+.cs-vector { grid-area: db; width: 100%; }
+
+/* 그림 높이가 달라도 이름표 위치를 맞춤 */
+.cs-sllm,
+.cs-vector {
+  align-self: stretch;
+  justify-content: flex-end;
+}
+.cs-note--sllm { grid-area: note; }
+
+/* 보안 연결 방패 (모바일·태블릿: 화살표 왼쪽에 띄워 화살표를 가운데 유지) */
+.cs-shield {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+  flex: none;
+  width: 40px;
+  height: 46px;
+  filter: var(--diagram-shadow);
+}
+
+.cs-note {
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  word-break: keep-all;
+  color: var(--color-diagram-text-sub);
+}
+
+/* 외부 LLM (점선 = 선택 연동) */
+.cs-external {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 240px);
+}
+
+.cs-external__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-diagram-navy-light);
+}
+
+.cs-external__link::before {
+  content: "";
+  height: 30px;
+  border-left: 3px dotted var(--color-diagram-navy);
+}
+
+/* ---------- IDE 플러그인 (화면 → 연결 띠 → 설명 상자 2개) ---------- */
+.cs-plugin {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.cs-plugin__shot {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 14px 32px rgba(11, 49, 66, 0.2);
+}
+
+/* 화면과 설명 상자를 잇는 띠 (1024px 이상에서만 표시) */
+.cs-plugin__connector {
+  display: none;
+}
+
+.cs-plugin__boxes {
+  display: grid;
+  gap: 16px;
+}
+
+.cs-plugin__box {
+  padding: 22px 14px 20px;
+  text-align: center;
+  background: var(--color-bg);
+  border: 4px solid var(--color-diagram-navy);
+  border-radius: 22px;
+}
+
+.cs-plugin__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--color-diagram-navy);
+}
+
+.cs-plugin__title img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.cs-plugin__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cs-plugin__tiles--steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cs-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  word-break: keep-all;
+  color: var(--color-text);
+}
+
+/* IDE 칸: 테두리 안에 로고 + 이름 */
+.cs-tile--ide {
+  justify-content: space-between;
+  padding: 14px 4px 12px;
+  font-weight: 700;
+  color: var(--color-diagram-navy);
+  border: 3px solid var(--color-diagram-navy);
+  border-radius: 16px;
+}
+
+.cs-tile--ide img {
+  width: auto;
+  height: 50px;
+}
+
+/* 단계 칸: 테두리 안에 아이콘, 이름은 칸 아래 */
+.cs-tile__frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid var(--color-diagram-navy);
+  border-radius: 16px;
+}
+
+.cs-tile__frame img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+}
+
+.cs-plugin__desc {
+  margin-top: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--color-text);
+}
+
+.cs-plugin__desc strong {
+  color: var(--color-primary);
+}
+
+/* ---------- 사용 흐름 4단계 ---------- */
+.cs-shot {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin-bottom: 18px;
+  aspect-ratio: 10 / 9;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(11, 49, 66, 0.18);
+}
+
+/* 반복 개선 표시 */
+.cs-loop {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.cs-loop span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-diagram-teal);
+  border-radius: var(--radius-pill);
+}
+
+.cs-loop svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- UniSense 관리자 기능 ---------- */
+.cs-admin {
+  display: grid;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.cs-admin__row {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+}
+
+.cs-admin__shot {
+  width: 100%;
+  height: auto;
+  background: var(--color-diagram-navy);
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(11, 49, 66, 0.18);
+}
+
+.cs-admin__title {
+  padding-left: 14px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  border-left: 3px solid var(--color-primary);
+}
+
+.cs-admin__items {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.cs-admin__items > div {
+  padding: 14px 16px;
+  background: var(--color-bg-alt);
+  border-radius: 10px;
+}
+
+.cs-admin__items dt {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-diagram-navy);
+}
+
+.cs-admin__items dd {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 구축 사례 ---------- */
+.cs-cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.cs-case {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 22px 12px;
+  text-align: center;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.cs-case__logo {
+  width: auto;
+  max-width: 80%;
+  height: 52px;
+  object-fit: contain;
+}
+
+.cs-case__desc {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  word-break: keep-all;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 제품소개서 다운로드 ---------- */
+.cs-download {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  margin-top: 40px;
+  padding: 24px;
+  background: var(--color-diagram-bg);
+  border: 1px solid var(--color-diagram-border);
+  border-radius: 16px;
+}
+
+.cs-download__cover {
+  width: 160px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(11, 49, 66, 0.2);
+}
+
+.cs-download__title {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.cs-download__desc {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-sub);
+}
+
+@media (min-width: 768px) {
+  .cs-network {
+    padding: 56px 26px 28px;
+    border-radius: 36px;
+  }
+
+  .pipeline--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-cases {
+    gap: 16px;
+  }
+
+  .cs-download {
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+    padding: 28px 36px;
+  }
+
+  .cs-download__text {
+    flex: 1 1 auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pipeline--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cs-plugin {
+    grid-template-columns: minmax(0, 1.15fr) 72px minmax(0, 1fr);
+    gap: 0;
+    margin-top: 56px;
+  }
+
+  .cs-plugin__connector {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+
+  .cs-plugin__boxes {
+    gap: 22px;
+  }
+
+  .cs-plugin__box {
+    padding: 22px 20px;
+  }
+
+  .cs-plugin__title {
+    font-size: 23px;
+  }
+
+  .cs-plugin__title img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .cs-tile--ide img {
+    height: 56px;
+  }
+
+  .cs-plugin__desc {
+    font-size: 19px;
+  }
+
+  /* STEP 04 아래 → STEP 02 아래로 돌아가는 연결선 (단계 칸 사이 간격 32px 기준) */
+  .cs-loop {
+    position: relative;
+    display: block;
+    height: 44px;
+    margin: 18px calc((100% - 96px) * 0.125) 22px calc((100% - 96px) * 0.375 + 32px);
+    border: 2px solid var(--color-diagram-teal);
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+  }
+
+  /* STEP 02 쪽 위 방향 화살표 */
+  .cs-loop::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -8px;
+    border-right: 7px solid transparent;
+    border-bottom: 10px solid var(--color-diagram-teal);
+    border-left: 7px solid transparent;
+  }
+
+  .cs-loop span {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    white-space: nowrap;
+    transform: translate(-50%, 50%);
+  }
+
+  .cs-admin {
+    gap: 72px;
+    margin-top: 64px;
+  }
+
+  .cs-admin__row {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  /* 짝수 번째 줄은 화면을 오른쪽에 */
+  .cs-admin__row:nth-child(even) .cs-admin__shot {
+    order: 2;
+  }
+
+  .cs-cases {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .cs-case {
+    padding: 28px 16px;
+  }
+
+  .cs-case__logo {
+    height: 60px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cs-arch {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 56px;
+  }
+
+  .cs-network {
+    flex: 1 1 auto;
+    max-width: none;
+    padding: 56px 24px 28px;
+  }
+
+  .cs-network__grid {
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1.1fr) 60px minmax(0, 1fr);
+    grid-template-areas:
+      "clients secure agent to-llm sllm"
+      "clients .      to-db .      note"
+      "clients .      db    .      note";
+    gap: 14px 8px;
+  }
+
+  .cs-clients {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .cs-link--secure {
+    flex-direction: column;
+  }
+
+  .cs-shield {
+    position: static;
+    transform: none;
+  }
+
+  /* 가로 방향 화살표 */
+  .cs-link--secure .diagram-swap,
+  .cs-link--llm {
+    margin: 0;
+    transform: none;
+  }
+
+  .cs-agent {
+    width: 100%;
+  }
+
+  .cs-note--sllm {
+    align-self: start;
+    text-align: left;
+  }
+
+  /* 외부 LLM: 점선 박스 오른쪽, 가로 점선으로 연결 */
+  .cs-external {
+    flex: 0 0 236px;
+    width: auto;
+    margin-top: 22px;
+    padding-left: 36px;
+  }
+
+  .cs-external__link {
+    flex-direction: row;
+    align-self: stretch;
+    margin-left: -36px;
+    gap: 8px;
+  }
+
+  .cs-external__link::before {
+    flex: 1 1 auto;
+    height: 0;
+    border-top: 3px dotted var(--color-diagram-navy);
+    border-left: 0;
+  }
+}
+
+/* =========================================================
    7. 하단 도입 문의
    ========================================================= */
 .product-cta {
@@ -1459,7 +2497,12 @@
 .whitesense-values li,
 .rag-node .diagram-art,
 .pipeline-step,
-.pipeline-step__art {
+.pipeline-step__art,
+.cmp-group,
+.cmp-api,
+.edition-card,
+.cs-plugin__box,
+.cs-case {
   transition:
     transform var(--hover-duration) ease,
     box-shadow var(--hover-duration) ease,
@@ -1544,6 +2587,37 @@
   .whitesense-values li:hover {
     box-shadow: 0 14px 28px rgba(11, 49, 66, 0.22);
     filter: brightness(1.15);
+    transform: translateY(var(--hover-lift));
+  }
+
+  /* ---------- CMP: 기능 모듈, API I/F, 제공 방식 카드 ---------- */
+  .cmp-group:hover {
+    border-color: var(--color-diagram-navy-light);
+    box-shadow: 0 12px 24px rgba(11, 49, 66, 0.14);
+    transform: translateY(var(--hover-lift));
+  }
+
+  .cmp-api:hover {
+    box-shadow: 0 12px 24px rgba(11, 49, 66, 0.22);
+    filter: brightness(1.15);
+    transform: translateY(var(--hover-lift));
+  }
+
+  .edition-card:hover {
+    border-color: var(--color-diagram-navy-light);
+    box-shadow: 0 14px 32px rgba(11, 49, 66, 0.12);
+    transform: translateY(var(--hover-lift));
+  }
+
+  /* ---------- CodeSense: 플러그인 설명 상자, 구축 사례 카드 ---------- */
+  .cs-plugin__box:hover {
+    box-shadow: 0 14px 28px rgba(11, 49, 66, 0.16);
+    transform: translateY(var(--hover-lift));
+  }
+
+  .cs-case:hover {
+    border-color: var(--color-diagram-navy-light);
+    box-shadow: 0 14px 28px rgba(11, 49, 66, 0.12);
     transform: translateY(var(--hover-lift));
   }
 }
